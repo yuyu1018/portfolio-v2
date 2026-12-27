@@ -1,59 +1,52 @@
 order: 2
 kind: original
-cardTitle: グリーンヒルホテル　リデザイン
-title: グリーンヒルホテルグループ リデザイン
+title: "グリーンヒルホテルグループ"
+seoTitle: "グリーンヒルホテルグループのリデザイン｜自主制作"
 category: WEB SITE / REDESIGN
-eyebrow: 自主制作 / ホテルサイトリデザイン
-description: グリーンヒルホテルグループのWebサイトを自主制作でリデザイン。情報設計・デザイン・HTML・CSS・JavaScriptによる実装を担当しました。
+eyebrow: "自主制作 / ホテルサイトのリデザイン"
+description: "和歌山県の御坊・美浜にある4つの宿を紹介するグループサイトのリデザイン案です。施設を比較できるタブや地図、空室検索までの流れを自主制作で見直しました。"
 accent: blue
 thumbnail: ../../assets/images/works/work-greenhill-group-top.jpg
 thumbnailAlt: グリーンヒルホテルグループのリデザインサイト。客室写真の中央にロゴを配置したファーストビュー
 previewAlt: グリーンヒルホテルグループのリデザイン。客室写真の中央にロゴ、下部に空室検索を配置したファーストビュー
 scope: [Planning, Design, Coding]
 tech: [HTML, CSS, JavaScript, GSAP, Leaflet]
-lead: "駅前から海辺まで、\n4つの宿をひとつにつなぐ。"
-copy: 和歌山県の御坊・日高エリアで4つの宿泊施設を展開する、グリーンヒルホテルグループのトップページを自主制作でリデザインしました。既存サイトの情報を整理し、旅や仕事などの目的に合わせて宿を選べる構成と、宿泊予約への導線を見直しています。
+lead: "駅前から海辺まで。\n4つの宿から、旅に合う一軒を。"
+copy: "和歌山県の御坊・美浜にある4つの宿泊施設を紹介するグループサイト。そのトップページを自主制作でリデザインしました。宿を比べたい方と、泊まる宿が決まっている方の両方を想定し、施設紹介と空室検索の配置を見直しました。"
 facts:
   - label: 制作区分
-    value: 自主制作 / リデザイン
+    value: "自主制作 / リデザイン"
   - label: 担当範囲
-    value: [情報設計, デザイン, コーディング]
+    value: ["情報設計", "デザイン", "コーディング"]
   - label: 使用技術
-    value: HTML / CSS / JavaScript / GSAP / Leaflet
+    value: "HTML / CSS / JavaScript / GSAP / Leaflet"
     en: true
-  - label: リデザイン
-    href: https://yuyu1018.github.io/greenhill-group-top/
-    linkText: リデザインサイトを見る
-  - label: 元サイト
-    href: https://hotel-greenhill.jp/
-    linkText: hotel-greenhill.jp
 points:
-  - title: "駅から海へ、\n一本の線で案内する。"
-    body: 「From the station to the sea.」をテーマに、御坊駅前から美浜の海辺までを一本の線で表現しました。線はスクロールに合わせて伸び、各セクションをつなぎます。生成りの背景と細い書体、ゆとりのある余白で、写真を引き立てるデザインにしています。
-  - title: "4つの施設を、\n比べながら選べるように。"
-    body: 4施設をタブで切り替えられるようにし、写真・設備・アクセス・特徴を同じ順序でまとめました。朝食や駐車場の有無はアイコンで示し、アクセス欄では4館の位置をひとつの地図で確認できます。
-  - title: "宿泊予約までの流れを、\nスムーズにつなぐ。"
-    body: ファーストビューに空室検索を置き、選んだ施設の予約サイトへ進めるようにしました。ヘッダーの予約ボタンからも、施設を選ぶモーダルを開けます。スマートフォンでは検索欄やメニューの並びを組み替え、小さな画面でも使いやすい形に調整しました。
+  - title: "駅から海までの道のりを、\n一本の線で。"
+    body: "御坊駅前から美浜の海辺へ。スクロールに合わせて一本の線が伸び、各セクションをつなぎます。ページを読み進める動きに、駅から海へと向かう道のりを重ねました。"
+  - title: "宿を切り替えても、\n知りたい情報は同じ位置に。"
+    body: "施設のタブを切り替えても、写真や設備、アクセス情報は同じ順序で並びます。朝食や駐車場の有無はアイコンで示し、4つの宿の位置はひとつの地図にまとめました。"
+  - title: "宿が決まっている方は、\n最初の画面から検索。"
+    body: "ページの冒頭に施設と日程を選べる空室検索を置きました。施設紹介を読んでから予約したくなったときも、ヘッダーの予約ボタンから宿を選んで予約サイトへ進めます。"
 # SCREENS に出す画像（PCはブラウザの枠、スマホはスマホの枠）
 gallery:
   - image: ../../assets/images/works/greenhill-redesign/pc-hotels.jpg
-    alt: ホテル一覧のセクション。4つの施設をタブで切り替え、写真と特徴を表示している
-    caption: 4施設をタブで切り替えるホテル一覧
+    alt: ""
+    caption: "タブで4つの宿を切り替えられるホテル一覧"
     device: pc
   - image: ../../assets/images/works/greenhill-redesign/pc-access.jpg
-    alt: アクセスのセクション。4館の位置をまとめた地図と、施設ごとの住所・交通案内
-    caption: 4館の位置をひとつの地図で示したアクセス
+    alt: ""
+    caption: "4つの宿の位置がわかるアクセスマップ"
     device: pc
   - image: ../../assets/images/works/greenhill-redesign/sp-top.jpg
-    alt: スマートフォンで見たファーストビュー。写真の上にロゴ、下に空室検索
+    alt: "トップページの空室検索"
     device: sp
   - image: ../../assets/images/works/greenhill-redesign/sp-hotels.jpg
-    alt: スマートフォンで見たホテル一覧。施設のタブを2列に並べている
+    alt: "施設タブを2列に並べたホテル一覧"
     device: sp
   - image: ../../assets/images/works/greenhill-redesign/sp-access.jpg
-    alt: スマートフォンで見たアクセス。地図の下に施設ごとの案内
+    alt: "地図と施設ごとの交通案内"
     device: sp
 live:
-  text: リデザインしたサイトのデザインや動きも、ぜひご覧ください。
-  label: リデザインを見る
+  label: "リデザインを見る"
   href: https://yuyu1018.github.io/greenhill-group-top/

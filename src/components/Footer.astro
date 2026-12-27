@@ -22,8 +22,13 @@ const href = (id: string) => (home ? `#${id}` : url(`/#${id}`));
       {navigation.map((item) => <li><a href={href(item.section)}>{item.label}</a></li>)}
     </ul>
   </nav>
-  <p class="site-footer__copyright">© {site.year} {site.name}</p>
+  <p class="site-footer__copyright">© <span data-copyright-year>{new Date().getFullYear()}</span> {site.name}</p>
 </footer>
+
+<script>
+  const year = document.querySelector("[data-copyright-year]");
+  if (year) year.textContent = String(new Date().getFullYear());
+</script>
 
 <style>
   .site-footer {

@@ -1,59 +1,54 @@
 order: 1
 kind: client
-cardTitle: 宿泊施設の運営・清掃代行サービス
-title: 宿泊施設の運営・清掃代行サービス
+title: "宿泊施設の運営・清掃代行サービス"
+seoTitle: "宿泊施設の運営・清掃代行サービス｜制作実績"
 category: WEB SITE
-eyebrow: 実案件 / サービスサイト
-description: 宿泊施設の運営・清掃代行サービスサイトの制作実績。デザインからHTML・CSS・JavaScriptによる実装まで担当しました。
+eyebrow: "実案件 / サービスサイト"
+description: "和歌山の宿泊施設オーナー向けに制作したサービスサイトです。運営代行と清掃代行の違いを伝えるページ構成や、デザイン、WordPressのオリジナルテーマ制作について紹介します。"
 accent: green
 thumbnail: ../../assets/images/works/work-lodging-service.png
 thumbnailAlt: 宿泊施設の運営・清掃サービスサイトのトップページ
 previewAlt: 宿泊施設の運営・清掃代行サービスサイトのトップページ
-scope: [Design, Coding, WordPress, Direction]
+scope: [Direction, Design, Coding, WordPress]
 tech: [HTML, CSS, JavaScript, WordPress]
-lead: "運営も、清掃も。\nサービスを伝えるWebサイト。"
-copy: 和歌山で宿泊施設の運営代行・清掃代行を行うサービスのWebサイトです。デザインからコーディング、クライアントとのやりとりまで、一貫して担当しました。
+lead: "運営全般？ それとも清掃だけ？\n頼める仕事がわかるサイトに。"
+copy: "和歌山で宿泊施設の運営・清掃を代行する会社のサービスサイトです。施設のオーナーが、任せられる業務と収支の例を確認してから相談できる構成にしました。お客さまとの打ち合わせからデザイン、WordPressのテーマ制作まで担当しました。"
 facts:
   - label: 制作区分
-    value: 実案件
+    value: "実案件"
   - label: 担当範囲
-    value: [デザイン, コーディング, クライアント対応, WordPressオリジナルテーマ制作]
+    value: ["ディレクション・顧客対応", "デザイン", "コーディング", "WordPressオリジナルテーマ制作"]
   - label: 制作期間
-    value: 約1か月
+    value: "約1か月"
   - label: 使用技術
-    value: HTML / CSS / JavaScript / WordPress
+    value: "HTML / CSS / JavaScript / WordPress"
     en: true
-  - label: 公開サイト
-    href: https://hotel-greenhill.jp/minpaku/
-    linkText: hotel-greenhill.jp/minpaku/
-# 制作ポイントは仮文です。公開前に実際の制作内容へ差し替えてください。
 points:
-  - title: "知りたい情報へ、\n迷わずたどり着けるように。"
-    body: 運営代行と清掃代行、それぞれのサービス内容が伝わるように情報を整理。初めて訪れた方が「何を頼めるのか」を理解してから相談へ進める、分かりやすい流れを考えました。
-  - title: "安心感と、\n相談しやすい雰囲気を。"
-    body: 落ち着いたグリーンと明るい背景色を組み合わせ、やわらかく親しみやすい印象に。写真と余白のバランスを整えて、サービスの説明をじっくり読めるデザインを目指しました。
-  - title: "スマホでも、\n気持ちよく使えるように。"
-    body: 画面幅に合わせてレイアウトや文字の大きさを調整。スマートフォンでも説明を読みやすく、ボタンを押しやすくすることを意識して、HTML・CSS・JavaScriptで実装しました。
+  - title: "「運営代行」の中身を、\n4つのアイコンで。"
+    body: "予約管理、ゲスト対応、清掃手配、トラブル対応。最初の画面に4つの業務を並べ、オーナーが日頃の仕事と照らし合わせながら、どこまで任せられるかをつかめるようにしました。"
+  - title: "清掃だけ頼みたい人にも、\n専用の入り口を。"
+    body: "運営代行と清掃代行でページを分け、それぞれの冒頭に「こんな方におすすめです」を置きました。たとえば「繁忙期だけ清掃を頼みたい」という希望に対応できることが、ページを開いてすぐにわかります。"
+  - title: "費用を考える手がかりに、\nひと月の収支例を。"
+    body: "一棟貸しの民泊を例に、繁忙期の売上と支出を項目ごとにまとめました。宿泊単価や稼働率などの前提も添え、オーナーがご自身の施設に置き換えて考えられるようにしています。"
 # SCREENS に出す画像（PCはブラウザの枠、スマホはスマホの枠）
 gallery:
   - image: ../../assets/images/works/lodging-service/pc-management.jpg
-    alt: 運営代行サービスのページ。見出しの下に、サービスの説明とおすすめの方
-    caption: 運営代行サービスのページ
+    alt: ""
+    caption: "予約管理からゲスト対応までを紹介する運営代行ページ"
     device: pc
   - image: ../../assets/images/works/lodging-service/pc-cleaning.jpg
-    alt: 清掃代行サービスのページ。見出しの下に、サービスの説明とおすすめの方
-    caption: 清掃代行サービスのページ
+    alt: ""
+    caption: "繁忙期だけの依頼にも触れた清掃代行ページ"
     device: pc
   - image: ../../assets/images/works/lodging-service/sp-top.jpg
-    alt: スマートフォンで見たトップページ。キャッチコピーと4つのサービスアイコン、無料相談ボタン
+    alt: "トップページ"
     device: sp
   - image: ../../assets/images/works/lodging-service/sp-management.jpg
-    alt: スマートフォンで見た運営代行サービスのページ
+    alt: "運営代行"
     device: sp
   - image: ../../assets/images/works/lodging-service/sp-cleaning.jpg
-    alt: スマートフォンで見た清掃代行サービスのページ
+    alt: "清掃代行"
     device: sp
 live:
-  text: 実際のサイトも、ぜひご覧ください。
-  label: 公開サイトを見る
+  label: "公開サイトを見る"
   href: https://hotel-greenhill.jp/minpaku/

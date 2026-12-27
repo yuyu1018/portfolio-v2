@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import SectionTitle from "../SectionTitle.astro";
 import { url } from "../../lib/url";
+import { meta } from "../../lib/works";
 
 const works = (await getCollection("works")).sort((a, b) => a.data.order - b.data.order);
 const filters = [
@@ -10,11 +11,7 @@ const filters = [
   { id: "client", label: "Client Work", count: works.filter((w) => w.data.kind === "client").length },
   { id: "original", label: "Original", count: works.filter((w) => w.data.kind === "original").length },
 ];
-// 担当範囲のタグは、YAMLに書いた順ではなく決まった順（情報設計→デザイン→…）で並べる
-const scopeOrder = ["Planning", "Design", "Coding", "WordPress", "Direction"];
-const sortScope = (scope: string[]) => [...scope].sort((a, b) => scopeOrder.indexOf(a) - scopeOrder.indexOf(b));
-// 「実案件 / サービスサイト」→「実案件 | サービスサイト」
-const meta = (eyebrow: string) => eyebrow.replace(/\s*\/\s*/g, " | ");
+const emptyMessage = "該当する実績がありません。すべての実績を見るには「All」を選んでください。";
 ---
 
 <section class="works-v2" id="works" aria-labelledby="works-title">
@@ -34,7 +31,9 @@ const meta = (eyebrow: string) => eyebrow.replace(/\s*\/\s*/g, " | ");
       </div>
     </header>
 
-    <p class="sr-only" id="works-status" aria-live="polite"></p>
+    <p class:list={[{ "sr-only": works.length > 0 }]} id="works-status" data-empty-message={emptyMessage} aria-live="polite">
+      {works.length ? `${works.length}件の実績を表示しています。` : emptyMessage}
+    </p>
 
     <ul class="works-v2__grid">
       {
@@ -54,10 +53,10 @@ const meta = (eyebrow: string) => eyebrow.replace(/\s*\/\s*/g, " | ");
                 <p>{meta(work.data.eyebrow)}</p>
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
               </div>
-              <h3 class="work-tile__title">{work.data.cardTitle}</h3>
+              <h3 class="work-tile__title">{work.data.title}</h3>
               <p class="sr-only">担当範囲：</p>
               <ul class="work-tile__scope">
-                {sortScope(work.data.scope).map((item) => <li>{item}</li>)}
+                {work.data.scope.map((item) => <li>{item}</li>)}
               </ul>
             </a>
           </li>
@@ -92,7 +91,10 @@ const meta = (eyebrow: string) => eyebrow.replace(/\s*\/\s*/g, " | ");
             item.classList.add("is-filtered-in");
           }
         }
-        if (status) status.textContent = `${shown}件の実績を表示しています。`;
+        if (status) {
+          status.classList.toggle("sr-only", shown > 0);
+          status.textContent = shown > 0 ? `${shown}件の実績を表示しています。` : status.dataset.emptyMessage ?? "";
+        }
       });
     }
   }

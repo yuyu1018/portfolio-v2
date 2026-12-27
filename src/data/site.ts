@@ -20,11 +20,11 @@ export const site = {
   role: "WEB DESIGNER & DEVELOPER",
   location: "KYOTO, JAPAN",
   tagline: "DESIGN & CODE WITH CURIOSITY.",
-  description: `${siteName}のポートフォリオサイトです。`,
+  title: `${siteName}｜京都のWebデザイナー・コーダー 湯田勇生`,
+  description: "京都を拠点に活動する湯田勇生のポートフォリオです。Webサイトのデザイン、コーディング、WordPress構築、公開後の保守・改善まで。下層ページの制作や既存サイトの改修もご相談ください。",
   email: "yudayusei@gmail.com",
   // Formspreeの送信先URL。空にするとフォームは無効になり、メールでの問い合わせを案内する。
   formEndpoint: "https://formspree.io/f/mqpepynw",
-  year: 2026,
 };
 
 /** セクションごとに背景色が切り替わる（旧デザインのセクションで使用） */
@@ -54,22 +54,22 @@ export const strengths: ReadonlyArray<{
 }> = [
   {
     en: "DESIGN TO CODE",
-    title: "制作を一貫して対応",
-    body: "ディレクションからデザイン、コーディング、WordPress構築まで一貫して対応。各工程に応じた部分的なご依頼にも柔軟に対応します。",
+    title: "デザインの意図を、実装まで。",
+    body: "スマホで見たときに、写真のどこを残すか。見出しをどこで折り返すか。デザインの意図をくみ取り、画面幅に合わせて細かな見え方まで調整します。",
     tone: "yellow",
     illust: strengthDesign,
   },
   {
     en: "EASY TO UPDATE",
-    title: "実装力と保守性",
-    body: "制作会社での実務経験を活かし、デザインの再現性はもちろん、公開後の更新や修正のしやすさまで考慮して実装します。",
+    title: "更新する人の目線でつくる。",
+    body: "WordPressでサイトをつくる前に、誰が、どこを、どのくらいの頻度で更新するかを伺います。たとえば料金や日付は、ページ全体を編集せずに書き換えられるよう、専用の入力欄を設けます。",
     tone: "blue",
     illust: strengthCode,
   },
   {
-    en: "CLEAR COMMUNICATION",
-    title: "公開後も改善を続ける",
-    body: "公開後の保守・運用からアクセス解析をもとにした改善提案まで、継続的にサポートします。",
+    en: "ONGOING IMPROVEMENT",
+    title: "公開後も、数字を見て改善。",
+    body: "宿泊施設のサイトでは、客室ページの改修前後で、予約画面へ進んだ回数を比較しました。公開後もアクセス解析をもとに、次に見直す箇所をご提案します。",
     tone: "red",
     illust: strengthGrowth,
   },
@@ -80,18 +80,17 @@ export const profile = {
   illust: profileIllust,
   nameEn: "YUSEI YUDA",
   nameJa: "湯田 勇生",
-  role: "WEB DESIGNER | DEVELOPER",
+  role: site.role,
   /** 自己紹介。1つの文字列が1段落 */
   body: [
-    "京都を拠点に、Web制作会社での勤務と並行して、個人でもWebサイトの制作・運用を行っています。",
-    "デザインからコーディング、WordPress構築まで幅広く対応しており、特にコーディングを得意としています。",
+    "京都を拠点に、Web制作会社で働きながら、個人でもサイトの制作と運用をお手伝いしています。",
+    "得意なのはコーディングです。制作会社では下層ページの制作や既存サイトの改修を担当。個人では、宿泊施設のWebサイトに2年以上携わり、公開後も客室ページや予約までの流れを見直してきました。",
   ],
   facts: [
     { label: "BASE", value: "京都府京都市" },
-    { label: "EXPERIENCE", value: "Web制作 実務経験約3年" },
-    { label: "SKILL", value: "HTML / CSS / JavaScript / PHP / WordPress" },
+    { label: "EXPERIENCE", value: "Web制作の実務経験 約3年" },
+    { label: "SKILLS", value: "HTML / CSS / JavaScript / PHP / WordPress" },
     { label: "TOOLS", value: "Figma / VS Code" },
-    { label: "LIKE", value: "趣味・好きなもの" },
   ],
 } as const;
 
@@ -160,15 +159,15 @@ export const skillGroups: ReadonlyArray<{
 // SERVICE：制作会社からの依頼を想定した、工程ごとの対応内容（4つ）
 // icon はカードに出すアイコン（pen=ペン、code=</>、gear=ブラウザと歯車、wrench=レンチ）
 export const services: ReadonlyArray<{ en: string; name: string; text: string; icon: "pen" | "code" | "gear" | "wrench" }> = [
-  { en: "DESIGN", name: "ディレクション・デザイン", text: "ヒアリングから構成設計、WebサイトやLPのデザインまで、目的に合わせて制作します。", icon: "pen" },
-  { en: "CODING", name: "コーディング", text: "デザインを忠実に再現し、レスポンシブ対応やアニメーションの実装まで行います。", icon: "code" },
-  { en: "WORDPRESS", name: "WordPress構築", text: "オリジナルテーマの制作から、既存サイトのカスタマイズ、機能追加まで対応します。", icon: "gear" },
-  { en: "MAINTENANCE", name: "保守・運用", text: "公開後の修正・更新から、アクセス解析をもとにした改善のご提案まで行います。", icon: "wrench" },
+  { en: "DESIGN", name: "ディレクション・デザイン", text: "誰に何を伝えたいかを伺い、WebサイトやLPの構成を組み立て、デザインします。", icon: "pen" },
+  { en: "CODING", name: "コーディング", text: "Figmaなどのデザインをもとに、スマホでのレイアウトやスクロールに合わせた動きも実装します。", icon: "code" },
+  { en: "WORDPRESS", name: "WordPress構築", text: "オリジナルテーマの制作や、既存サイトへの投稿機能・入力項目の追加に対応します。", icon: "gear" },
+  { en: "MAINTENANCE", name: "保守・運用", text: "文章や写真の更新に加え、アクセス解析をもとに、予約やお問い合わせまでの流れを見直します。", icon: "wrench" },
 ];
 
 /**
  * お問い合わせページの内容。
- * reply … 返信の目安。types … フォームの「ご依頼の種類」（SERVICEの4項目＋その他）。
+ * reply … 返信の目安。types … フォームの「ご相談の種類」（SERVICEの4項目＋その他）。
  * flow … ご依頼の流れ。icon はイラスト（envelope=封筒 / plane=紙飛行機 / talk=吹き出しと書類 / laptop=ノートPC。絵は contact/FlowIcon.astro）
  */
 const reply = "2営業日以内";
@@ -180,10 +179,10 @@ export const inquiry: {
   reply,
   types: [...services.map((item) => item.name), "その他"],
   flow: [
-    { title: "お問い合わせ", text: "フォームから、ご相談の内容をお送りください。", icon: "envelope" },
-    { title: "ご返信", text: `${reply}に、メールでご返信します。`, icon: "plane" },
-    { title: "ヒアリング・お見積り", text: "内容やスケジュールを伺い、お見積りをお出しします。", icon: "talk" },
-    { title: "制作開始", text: "ご納得いただけたら、制作をはじめます。", icon: "laptop" },
+    { title: "お問い合わせ", text: "フォームかメールで、ご希望やお困りのことをお知らせください。", icon: "envelope" },
+    { title: "ご返信", text: "内容を確認し、対応の可否や確認したい点をメールでお送りします。", icon: "plane" },
+    { title: "ご相談・お見積もり", text: "詳しいご要望を伺い、作業範囲と費用、スケジュールをご提示します。", icon: "talk" },
+    { title: "制作開始", text: "お見積もりと進め方にご同意いただいたら、制作を始めます。", icon: "laptop" },
   ],
 };
 

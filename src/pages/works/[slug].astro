@@ -23,6 +23,6 @@ interface Props {
 const { work, prev, next } = Astro.props;
 ---
 
-<BaseLayout title={work.data.title} description={work.data.description} current="paper">
+<BaseLayout title={work.data.seoTitle} description={work.data.description} current="paper">
   <WorkDetail work={work} prev={prev} next={next} />
 </BaseLayout>

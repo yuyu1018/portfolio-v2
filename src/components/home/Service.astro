@@ -18,8 +18,8 @@ const tones = ["yellow", "blue", "red", "green"] as const;
     <SectionTitle en="SERVICE" ja="サービス" id="service-title" />
 
     <div class="service__lead">
-      <p class="service__lead-title">まるっとでも、<br class="service__br" />部分的にでも。</p>
-      <p class="service__lead-text">コーディングのみのご依頼や、既存サイトの部分的な改修も承ります。<br class="service__br-pc" />ご予算や制作内容に応じて、柔軟に対応いたします。</p>
+      <p class="service__lead-title">まるごとでも、<br class="service__br-pc" />1ページだけでも。</p>
+      <p class="service__lead-text">新しいサイトの立ち上げから、今あるページの修正まで。<br class="service__br-pc" />制作会社の方からは、コーディングやWordPress構築のみのご依頼も承っています。</p>
     </div>
 
     <ServiceSwipe />
@@ -85,8 +85,6 @@ const tones = ["yellow", "blue", "red", "green"] as const;
     line-height: 1.9;
     word-break: auto-phrase;
   }
-
-  .service__br { display: none; }
 
   /* 並び方：PCは4枚を横一列。1199px以下は2列。スマホは横スクロール */
   .service__scroller { margin-top: clamp(2rem, 4vw, 3.5rem); }
@@ -202,7 +200,6 @@ const tones = ["yellow", "blue", "red", "green"] as const;
 
     .service__list { grid-template-columns: none; grid-auto-columns: 80vw; grid-auto-flow: column; width: max-content; }
     .service__list > :global(*) { scroll-snap-align: start; }
-    .service__br { display: inline; }
     .service__br-pc { display: none; }
   }
 

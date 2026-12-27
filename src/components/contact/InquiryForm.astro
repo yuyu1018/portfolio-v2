@@ -4,7 +4,7 @@
 import { inquiry, site } from "../../data/site";
 ---
 
-<form class="inq" id="inquiry-form" action={site.formEndpoint} method="post" aria-describedby="inquiry-pending">
+<form class="inq" id="inquiry-form" action={site.formEndpoint} method="post" aria-describedby="inquiry-pending" data-contact-email={site.email}>
   <p class="inq__pending" id="inquiry-pending">
     お問い合わせフォームは現在準備中です。お急ぎの方は、<a href={`mailto:${site.email}`}>メールでご連絡ください</a>。
   </p>
@@ -15,7 +15,7 @@ import { inquiry, site } from "../../data/site";
   </div>
 
   <fieldset class="inq__fields" disabled>
-    <legend class="sr-only">お問い合わせ内容</legend>
+    <legend class="sr-only">ご相談内容</legend>
 
     <div class="inq__pair">
       <div class="inq__field">
@@ -30,12 +30,12 @@ import { inquiry, site } from "../../data/site";
 
     <div class="inq__field">
       <label for="inquiry-email">メールアドレス<span class="inq__tag">必須</span></label>
-      <input id="inquiry-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required />
+      <input id="inquiry-email" name="email" type="email" autocomplete="email" placeholder="例：yamada@example.com" maxlength="254" required />
     </div>
 
     <fieldset class="inq__field inq__group">
-      <legend>ご依頼の種類<span class="inq__tag is-optional">任意</span></legend>
-      <p class="inq__hint">いくつでも選べます。</p>
+      <legend>ご相談の種類<span class="inq__tag is-optional">任意</span></legend>
+      <p class="inq__hint">複数選べます。</p>
       <div class="inq__chips">
         {
           inquiry.types.map((type) => (
@@ -49,13 +49,13 @@ import { inquiry, site } from "../../data/site";
     </fieldset>
 
     <div class="inq__field">
-      <label for="inquiry-schedule">希望の納期・ご予算<span class="inq__tag is-optional">任意</span></label>
-      <input id="inquiry-schedule" name="schedule" type="text" placeholder="例：3月末に公開、予算30万円ほど" maxlength="300" />
+      <label for="inquiry-schedule">ご希望の納期・ご予算<span class="inq__tag is-optional">任意</span></label>
+      <input id="inquiry-schedule" name="schedule" type="text" placeholder="例：3月末に公開希望、予算は相談したい" maxlength="300" />
     </div>
 
     <div class="inq__field">
-      <label for="inquiry-message">お問い合わせ内容<span class="inq__tag">必須</span></label>
-      <textarea id="inquiry-message" name="message" rows="6" placeholder="ご相談の内容や、気になっていることをお聞かせください。" maxlength="5000" required></textarea>
+      <label for="inquiry-message">ご相談内容<span class="inq__tag">必須</span></label>
+      <textarea id="inquiry-message" name="message" rows="6" placeholder="例：下層3ページのコーディングをお願いしたいです。デザインはFigmaで用意しています。" maxlength="5000" required></textarea>
     </div>
   </fieldset>
 
@@ -67,7 +67,7 @@ import { inquiry, site } from "../../data/site";
       <!-- 紙飛行機 -->
       <svg class="inq__plane" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.5 2.5 10.5 13.5M21.5 2.5l-7 19-4-8-8-4 19-7Z" /></svg>
     </button>
-    <p class="inq__reply">{inquiry.reply}にご返信します。</p>
+    <p class="inq__reply">送信前にメールアドレスをご確認ください。</p>
   </div>
 </form>
 

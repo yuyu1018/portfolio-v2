@@ -13,10 +13,10 @@ const works = defineCollection({
       kind: z.enum(["client", "original"]),
       /** true にすると一覧のサムネイルに「NEW」を付ける */
       isNew: z.boolean().default(false),
-      /** 一覧カードの見出し */
-      cardTitle: z.string(),
-      /** 詳細ページの見出し（h1） */
+      /** 一覧・詳細・前後リンクに表示する実績名 */
       title: z.string(),
+      /** 検索結果・SNS用のタイトル（サイト名は共通レイアウトで付ける） */
+      seoTitle: z.string(),
       /** 一覧カードの分類（英字） */
       category: z.string(),
       /** 詳細ページの見出し上の分類 */
@@ -73,7 +73,6 @@ const works = defineCollection({
         )
         .default([]),
       live: z.object({
-        text: z.string(),
         label: z.string(),
         href: z.string(),
       }),

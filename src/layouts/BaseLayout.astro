@@ -16,7 +16,7 @@ interface Props {
 }
 
 const { title, description = site.description, home = false, current = "yellow" } = Astro.props;
-const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | Portfolio`;
+const pageTitle = title ? `${title}｜${site.name}` : site.title;
 const canonical = new URL(home ? url("/") : Astro.url.pathname, Astro.site);
 ---
 

@@ -15,13 +15,13 @@ const { prev, next } = Astro.props;
     {prev ? (
       <a class="pager__link" href={url(`/works/${prev.id}`)}>
         <span class="pager__circle"><Arrow direction="left" /></span>
-        <span class="pager__text"><span class="pager__dir">PREV</span><span class="pager__title">{prev.data.cardTitle}</span></span>
+        <span class="pager__text"><span class="pager__dir">PREV</span><span class="pager__title">{prev.data.title}</span></span>
       </a>
     ) : <span />}
-    <a class="pager__all" href={url("/#works")}><GridIcon />ALL WORKS</a>
+    <a class="pager__all" href={url("/#works")}><GridIcon />ALL WORKS<span class="sr-only">（制作実績一覧）</span></a>
     {next ? (
       <a class="pager__link is-next" href={url(`/works/${next.id}`)}>
-        <span class="pager__text"><span class="pager__dir">NEXT</span><span class="pager__title">{next.data.cardTitle}</span></span>
+        <span class="pager__text"><span class="pager__dir">NEXT</span><span class="pager__title">{next.data.title}</span></span>
         <span class="pager__circle"><Arrow /></span>
       </a>
     ) : <span />}

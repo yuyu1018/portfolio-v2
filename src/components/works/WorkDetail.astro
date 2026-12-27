@@ -13,7 +13,7 @@ import WorkFacts from "./WorkFacts.astro";
 import WorkScreens from "./WorkScreens.astro";
 import WorkPager from "./WorkPager.astro";
 import WorkBack from "./WorkBack.astro";
-import { lines, meta, newTab, no, sortScope, workHref, type Work } from "../../lib/works";
+import { lines, meta, newTab, no, workHref, type Work } from "../../lib/works";
 
 interface Props {
   work: Work;
@@ -34,7 +34,7 @@ const facts = data.facts.filter((fact) => !fact.href);
       <div class="wa-hero__head">
         <p class="wa-hero__meta">{meta(data.eyebrow)}</p>
         <h1 class="wa-hero__title" id="work-title">{data.title}</h1>
-        <ul class="wa-scope" aria-label="担当範囲">{sortScope(data.scope).map((item) => <li>{item}</li>)}</ul>
+        <ul class="wa-scope" aria-label="担当範囲">{data.scope.map((item) => <li>{item}</li>)}</ul>
       </div>
 
       <BrowserFrame class="wa-hero__shot">
@@ -47,7 +47,7 @@ const facts = data.facts.filter((fact) => !fact.href);
     <div class="wa__inner wa-overview">
       <div class="wa-overview__copy">
         <SectionTitle en="OVERVIEW" ja="概要" id="work-overview" />
-        <p class="wa-overview__lead">{lines(data.lead).map((line, i) => (<>{i > 0 && <br />}{line}</>))}</p>
+        <p class="wa-overview__lead">{lines(data.lead).map((line, i) => (<>{i > 0 && <br class="wa-copy-break" />}{line}</>))}</p>
         <p class="wa-overview__text">{data.copy}</p>
         <a class="wa-btn wa-overview__btn" href={workHref(data.live.href)} {...newTab}>
           <span>{data.live.label}</span>
@@ -57,7 +57,7 @@ const facts = data.facts.filter((fact) => !fact.href);
       </div>
       <div class="wa-folder is-data">
         <p class="wa-folder__tab" aria-hidden="true">DATA</p>
-        <div class="wa-folder__body"><span class="wa-folder__sheet" aria-hidden="true"></span><span class="wa-folder__sheet is-color" aria-hidden="true"></span><WorkFacts facts={facts} /></div>
+        <div class="wa-folder__body"><span class="wa-folder__sheet" aria-hidden="true"></span><span class="wa-folder__sheet is-color" aria-hidden="true"></span><h3 class="sr-only">制作情報</h3><WorkFacts facts={facts} /></div>
       </div>
     </div>
   </section>
@@ -72,7 +72,7 @@ const facts = data.facts.filter((fact) => !fact.href);
               <p class="wa-folder__tab" aria-hidden="true">POINT {no(index)}</p>
               <div class="wa-folder__body">
                 <span class="wa-folder__sheet" aria-hidden="true"></span><span class="wa-folder__sheet is-color" aria-hidden="true"></span>
-                <h3 class="wa-point__title">{lines(point.title).map((line, i) => (<>{i > 0 && <br />}{line}</>))}</h3>
+                <h3 class="wa-point__title">{lines(point.title).map((line, i) => (<>{i > 0 && <br class="wa-copy-break" />}{line}</>))}</h3>
                 <p class="wa-point__text">{point.body}</p>
               </div>
             </li>
@@ -84,7 +84,7 @@ const facts = data.facts.filter((fact) => !fact.href);
 
   <section class="wa-sec is-last" aria-labelledby="work-screens">
     <div class="wa__inner">
-      <SectionTitle en="SCREENS" ja="画面" id="work-screens" />
+      <SectionTitle en="SCREENS" ja="画面紹介" id="work-screens" />
       <div class="wa-screens"><WorkScreens gallery={data.gallery} /></div>
     </div>
   </section>
@@ -228,6 +228,7 @@ const facts = data.facts.filter((fact) => !fact.href);
 
   /* スマホ：ボタンは横いっぱいで */
   @media (max-width: 767px) {
+    .wa-copy-break { display: none; }
     .wa-btn { width: 100%; }
   }
 </style>

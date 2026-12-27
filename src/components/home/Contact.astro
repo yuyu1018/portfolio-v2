@@ -16,13 +16,13 @@ const { id = "contact" } = Astro.props;
 <section class="ct-sign" id={id} aria-labelledby={`${id}-title`}>
   <div class="ct-sign__copy">
     <SectionTitle en="CONTACT" ja="お問い合わせ" id={`${id}-title`} />
-    <p class="ct-sign__text">Webサイト制作のご相談やご質問など、<br class="ct-sign__br" />まずはお気軽にお問い合わせください。</p>
+    <p class="ct-sign__text">「このページだけお願いできる？」<br class="ct-sign__br" />そんなご相談も、お気軽にどうぞ。</p>
     <a class="ct-sign__btn" href={url("/contact")}><span>お問い合わせはこちら</span><Arrow /></a>
   </div>
 
   <div class="ct-sign__stage" aria-hidden="true">
     <p class="ct-sign__big">
-      <span class="ct-sign__word">L<span class="ct-sign__seat">E<Image class="ct-sign__boy" src={boy} alt="" widths={[500, 990]} sizes="(max-width: 767px) 70vw, 36vw" /></span>T'S</span>
+      <span class="ct-sign__word">L<span class="ct-sign__seat">E<Image class="ct-sign__boy" src={boy} alt="" widths={[500, 990]} sizes="(max-width: 767px) 70vw, 36vw" /></span>T’S</span>
       <span class="ct-sign__word">TAL<span class="ct-sign__perch">K<Image class="ct-sign__cham" src={chameleon} alt="" widths={[200, 400]} sizes="12vw" /></span></span>
     </p>
   </div>
@@ -54,7 +54,6 @@ const { id = "contact" } = Astro.props;
   .ct-sign__copy :global(.section-title-v2) { align-items: center; margin-bottom: clamp(0.25rem, 1vw, 0.75rem); }
 
   .ct-sign__text { font-family: var(--font-ja), sans-serif; font-size: clamp(0.9375rem, 0.85rem + 0.3vw, 1.0625rem); font-weight: 500; line-height: 1.9; }
-  .ct-sign__br { display: none; }
 
   .ct-sign__btn {
     display: inline-flex;
@@ -112,7 +111,7 @@ const { id = "contact" } = Astro.props;
 
   /* スマホは2行にして文字を大きく */
   @media (max-width: 767px) {
-    .ct-sign__br { display: inline; }
+    .ct-sign__br { display: none; }
     .ct-sign__big { display: grid; justify-items: start; row-gap: 0.95em; font-size: calc((100vw - var(--fv-gutter) * 2) / 2.75); }
     .ct-sign__word + .ct-sign__word { margin-left: 0; }
   }
