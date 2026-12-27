@@ -1,0 +1,28 @@
+---
+// 「実績一覧へ」の戻るリンク
+import Arrow from "../Arrow.astro";
+import { url } from "../../lib/url";
+---
+
+<a class="back" href={url("/#works")}><Arrow direction="left" /><span>実績一覧へ</span></a>
+
+<style>
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    padding: 0.4375rem 1.125rem 0.4375rem 0.875rem;
+    background: var(--white);
+    border: 2px solid var(--black);
+    border-radius: 999px;
+    font-family: var(--font-ja), sans-serif;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.5;
+    transition: translate 0.2s var(--ease);
+  }
+
+  .back:hover { translate: -0.25rem 0; }
+  .back :global(.icon-arrow) { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+</style>

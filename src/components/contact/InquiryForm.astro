@@ -1,0 +1,256 @@
+---
+// お問い合わせフォーム。便せんの罫線に書きこむような入力欄（送信は src/scripts/inquiry.ts → Formspree）。
+// 送信できたら、フォームに "inquiry:sent" のイベントを出す（お問い合わせページが封筒のアニメーションを流す）
+import { inquiry, site } from "../../data/site";
+---
+
+<form class="inq" id="inquiry-form" action={site.formEndpoint} method="post" aria-describedby="inquiry-pending">
+  <p class="inq__pending" id="inquiry-pending">
+    お問い合わせフォームは現在準備中です。お急ぎの方は、<a href={`mailto:${site.email}`}>メールでご連絡ください</a>。
+  </p>
+
+  <input type="hidden" name="_subject" value="ポートフォリオからのお問い合わせ" />
+  <div hidden aria-hidden="true">
+    <label>この欄は空欄にしてください<input name="_gotcha" type="text" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <fieldset class="inq__fields" disabled>
+    <legend class="sr-only">お問い合わせ内容</legend>
+
+    <div class="inq__pair">
+      <div class="inq__field">
+        <label for="inquiry-company">会社名<span class="inq__tag is-optional">任意</span></label>
+        <input id="inquiry-company" name="company" type="text" autocomplete="organization" placeholder="例：株式会社〇〇" maxlength="100" />
+      </div>
+      <div class="inq__field">
+        <label for="inquiry-name">お名前<span class="inq__tag">必須</span></label>
+        <input id="inquiry-name" name="name" type="text" autocomplete="name" placeholder="例：山田 太郎" maxlength="100" required />
+      </div>
+    </div>
+
+    <div class="inq__field">
+      <label for="inquiry-email">メールアドレス<span class="inq__tag">必須</span></label>
+      <input id="inquiry-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required />
+    </div>
+
+    <fieldset class="inq__field inq__group">
+      <legend>ご依頼の種類<span class="inq__tag is-optional">任意</span></legend>
+      <p class="inq__hint">いくつでも選べます。</p>
+      <div class="inq__chips">
+        {
+          inquiry.types.map((type) => (
+            <label class="inq__chip">
+              <input type="checkbox" name="type" value={type} />
+              <span>{type}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <div class="inq__field">
+      <label for="inquiry-schedule">希望の納期・ご予算<span class="inq__tag is-optional">任意</span></label>
+      <input id="inquiry-schedule" name="schedule" type="text" placeholder="例：3月末に公開、予算30万円ほど" maxlength="300" />
+    </div>
+
+    <div class="inq__field">
+      <label for="inquiry-message">お問い合わせ内容<span class="inq__tag">必須</span></label>
+      <textarea id="inquiry-message" name="message" rows="6" placeholder="ご相談の内容や、気になっていることをお聞かせください。" maxlength="5000" required></textarea>
+    </div>
+  </fieldset>
+
+  <p class="inq__status" id="inquiry-status" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <div class="inq__actions">
+    <button class="inq__submit" type="submit" disabled>
+      <span data-submit-label>送信する</span>
+      <!-- 紙飛行機 -->
+      <svg class="inq__plane" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.5 2.5 10.5 13.5M21.5 2.5l-7 19-4-8-8-4 19-7Z" /></svg>
+    </button>
+    <p class="inq__reply">{inquiry.reply}にご返信します。</p>
+  </div>
+</form>
+
+<script>
+  import { initInquiryForm } from "../../scripts/inquiry";
+  initInquiryForm();
+</script>
+
+<style>
+  .inq {
+    display: grid;
+    gap: clamp(1.5rem, 2.5vw, 2rem);
+    color: var(--black);
+    font-family: var(--font-ja), sans-serif;
+  }
+
+  .inq__pending {
+    padding: 1rem 1.25rem;
+    background: var(--fv-yellow);
+    border: 2px solid var(--black);
+    border-radius: 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .inq__pending a { font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; }
+
+  .inq__fields { display: grid; gap: clamp(1.5rem, 2.5vw, 2rem); min-width: 0; margin: 0; padding: 0; border: 0; }
+  .inq__fields:disabled { opacity: 0.55; }
+
+  .inq__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: inherit; }
+
+  .inq__field { display: grid; gap: 0.25rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+
+  .inq__field > label,
+  .inq__group > legend {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  /* 必須は黒、任意は黒枠のラベル（ABOUTのラベルと同じ形） */
+  .inq__tag {
+    padding: 0.1875rem 0.5rem 0.125rem;
+    color: var(--white);
+    background: var(--black);
+    border: 1.5px solid var(--black);
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .inq__tag.is-optional { color: var(--black); background: transparent; }
+
+  .inq__group > legend { margin-bottom: 0.25rem; }
+  .inq__hint { font-size: 0.8125rem; line-height: 1.6; opacity: 0.65; }
+
+  /* 入力欄は罫線に書きこむ形 */
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    width: 100%;
+    padding: 0.5rem 0.125rem;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid var(--black);
+    border-radius: 0;
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.6;
+    transition: box-shadow 0.2s var(--ease);
+  }
+
+  /* 本文は便せんの罫線（行の高さに合わせて線を引く） */
+  textarea {
+    --rule: 2.25rem;
+    min-height: calc(var(--rule) * 6);
+    padding-block: 0;
+    background: repeating-linear-gradient(transparent 0 calc(var(--rule) - 1px), rgb(0 0 0 / 22%) calc(var(--rule) - 1px) var(--rule));
+    background-attachment: local;
+    line-height: var(--rule);
+    resize: vertical;
+  }
+
+  input::placeholder,
+  textarea::placeholder { color: rgb(0 0 0 / 32%); }
+
+  input[type="text"]:focus-visible,
+  input[type="email"]:focus-visible,
+  textarea:focus-visible { outline: none; box-shadow: 0 0.1875rem 0 var(--fv-blue); }
+
+  /* ご依頼の種類：点線の丸いボタン。押すと黄色になり、チェックが付く */
+  .inq__chips { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 0.5rem; }
+
+  .inq__chip { position: relative; cursor: pointer; }
+  .inq__chip input { position: absolute; inset: 0; opacity: 0; cursor: inherit; }
+
+  .inq__chip span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.5rem 1rem;
+    border: 2px dashed var(--black);
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.4;
+    transition: background-color 0.2s ease;
+  }
+
+  .inq__chip span::before {
+    content: "";
+    width: 0;
+    height: 0.5em;
+    margin-top: -0.2em;
+    border: solid var(--black);
+    border-width: 0 0.15em 0.15em 0;
+    rotate: 45deg;
+    opacity: 0;
+    transition: width 0.2s var(--ease), opacity 0.2s ease;
+  }
+
+  .inq__chip:hover span { background: color-mix(in srgb, var(--fv-yellow) 35%, transparent); }
+  .inq__chip input:checked + span { background: var(--fv-yellow); border-style: solid; }
+  .inq__chip input:checked + span::before { width: 0.3em; opacity: 1; }
+  .inq__chip input:focus-visible + span { outline: 3px solid var(--fv-blue); outline-offset: 2px; }
+
+  .inq__status:empty { display: none; }
+
+  .inq__status {
+    padding: 0.875rem 1rem;
+    border: 2px solid var(--black);
+    border-radius: 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .inq__status[data-state="sending"] { background: #dfe4fb; }
+  .inq__status[data-state="success"] { background: var(--fv-yellow); }
+  .inq__status[data-state="error"] { background: #fcd9d1; }
+
+  .inq__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+
+  .inq__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-width: 14rem;
+    padding: 1.125rem 2.5rem;
+    color: var(--white);
+    background: var(--black);
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-size: clamp(1rem, 0.9rem + 0.3vw, 1.125rem);
+    font-weight: 900;
+    cursor: pointer;
+    transition: translate 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+
+  .inq__plane { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: translate 0.3s var(--ease), rotate 0.3s var(--ease); }
+
+  /* マウスを乗せると、紙飛行機が右上へ少し飛ぶ */
+  .inq__submit:not(:disabled):hover { translate: 0 -0.125rem; box-shadow: 0 0.25rem 0 var(--fv-yellow); }
+  .inq__submit:not(:disabled):hover .inq__plane { translate: 0.25rem -0.25rem; rotate: -8deg; }
+  .inq__submit:focus-visible { outline: 3px solid var(--fv-blue); outline-offset: 3px; }
+  .inq__submit:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .inq__reply { font-size: 0.875rem; font-weight: 700; }
+
+  @media (max-width: 767px) {
+    .inq__pair { grid-template-columns: minmax(0, 1fr); }
+    .inq__actions { flex-direction: column; align-items: stretch; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    input, textarea, .inq__submit, .inq__plane { transition: none; }
+  }
+</style>

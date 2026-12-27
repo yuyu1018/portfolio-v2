@@ -1,0 +1,206 @@
+---
+// 旧デザインのABOUT（今はトップに出していない。好きなもののタブなど、使い回す時のために残している）
+import { Image } from "astro:assets";
+import { likes } from "../../data/site";
+---
+
+<section class="about section" id="about" data-theme="paper" aria-labelledby="about-title">
+  <div class="about__inner container">
+    <div class="about__profile">
+      <header class="section-heading" data-reveal>
+        <p class="section-label">01 / ABOUT</p>
+        <h2 class="section-title" id="about-title">WHO I AM<span class="dot" aria-hidden="true"></span></h2>
+      </header>
+
+      <p class="about__catch" data-reveal style="--delay: 1">ちょっと楽しく、<br />ちゃんと便利に。</p>
+      <div class="about__copy" data-reveal style="--delay: 2">
+        <p>
+          京都で、Webサイトをつくっています。コーディングからWeb制作を始めて、今ではデザインを考える時間も好きになりました。
+        </p>
+        <p>
+          音楽やイラスト、ゲーム、料理など、気になったことはまずやってみるタイプです。いろんなところで見つけた「いいな」をヒントに、見ていてちょっと楽しくて、使いやすい。そんなWebサイトを目指しています。
+        </p>
+      </div>
+    </div>
+
+    <div class="likes card" data-reveal style="--delay: 2">
+      <header class="likes__heading">
+        <p class="likes__title font-en" id="likes-title">THINGS I LIKE</p>
+        <p class="likes__hint">気になるイラストを選んでください</p>
+        <span class="likes__sticker font-en" aria-hidden="true">
+          <span class="likes__sticker-click">CLICK!</span><span class="likes__sticker-tap">TAP!</span>
+        </span>
+      </header>
+
+      <div class="likes__tabs" role="tablist" aria-labelledby="likes-title">
+        {
+          likes.map((like, index) => (
+            <button
+              class="likes__tab"
+              id={`like-tab-${like.id}`}
+              type="button"
+              role="tab"
+              aria-selected={index === 0 ? "true" : "false"}
+              aria-controls={`like-panel-${like.id}`}
+              tabindex={index === 0 ? 0 : -1}
+            >
+              <Image src={like.image} alt="" widths={[180, 330]} sizes="(max-width: 600px) 22vw, 9rem" />
+              <span class="font-en">{like.label}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="likes__panels">
+        {
+          likes.map((like, index) => (
+            <article
+              class="likes__panel"
+              id={`like-panel-${like.id}`}
+              role="tabpanel"
+              aria-labelledby={`like-tab-${like.id}`}
+              hidden={index !== 0}
+            >
+              <p class="likes__panel-title font-en">{like.label}</p>
+              <p>{like.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initTabs } from "../../scripts/tabs";
+  initTabs(".likes__tabs");
+</script>
+
+<style>
+  .about { --label-dot: var(--yellow); --title-dot: var(--yellow); padding-top: calc(var(--section-space) + 1.5rem); }
+
+  .about__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 33rem);
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .about__catch {
+    margin-bottom: clamp(1.5rem, 3vw, 2rem);
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+    font-weight: 900;
+    line-height: 1.45;
+    letter-spacing: 0.06em;
+  }
+
+  .about__copy { display: grid; gap: 1.25em; max-width: 36rem; }
+
+  .likes {
+    position: relative;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .likes__heading { margin-bottom: 1.25rem; }
+
+  .likes__title {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .likes__hint { font-size: 0.8125rem; opacity: 0.7; }
+
+  .likes__sticker {
+    position: absolute;
+    top: -1.25rem;
+    right: 1.25rem;
+    padding: 0.375rem 1rem;
+    background: var(--yellow);
+    border: var(--border);
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    transform: rotate(6deg);
+    animation: wiggle 2.8s ease-in-out infinite;
+  }
+
+  .likes__sticker-tap { display: none; }
+
+  @media (hover: none) {
+    .likes__sticker-click { display: none; }
+    .likes__sticker-tap { display: inline; }
+  }
+
+  @keyframes wiggle {
+    0%, 80%, 100% { transform: rotate(6deg); }
+    85% { transform: rotate(-4deg); }
+    90% { transform: rotate(10deg); }
+    95% { transform: rotate(2deg); }
+  }
+
+  .likes__tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.5rem, 1.5vw, 0.875rem);
+  }
+
+  .likes__tab {
+    display: grid;
+    gap: 0.25rem;
+    justify-items: center;
+    padding: 0.5rem 0.25rem 0.625rem;
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius-sm);
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background-color 0.25s ease;
+  }
+
+  .likes__tab :global(img) {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    transition: transform 0.35s var(--ease);
+  }
+
+  .likes__tab span { font-size: clamp(0.6875rem, 0.6rem + 0.3vw, 0.8125rem); font-weight: 600; letter-spacing: 0.06em; }
+
+  @media (hover: hover) {
+    .likes__tab:hover :global(img) { transform: rotate(-6deg) scale(1.06); }
+  }
+
+  .likes__tab[aria-selected="true"] {
+    background: var(--yellow);
+    box-shadow: 0.25rem 0.25rem 0 var(--ink);
+    transform: translate(-0.125rem, -0.125rem);
+  }
+
+  .likes__panels { margin-top: 1.25rem; }
+
+  /* 吹き出し */
+  .likes__panel {
+    position: relative;
+    min-height: 7.5rem;
+    padding: 1rem 1.25rem;
+    background: var(--blue-soft);
+    border: var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.9375rem;
+    line-height: 1.8;
+  }
+
+  .likes__panel-title { font-weight: 700; letter-spacing: 0.08em; }
+
+  .likes__panel:not([hidden]) { animation: pop 0.35s var(--ease); }
+
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(0.375rem) scale(0.98); }
+  }
+
+  @media (max-width: 959px) {
+    .about__inner { grid-template-columns: minmax(0, 1fr); }
+    .likes { max-width: 36rem; }
+  }
+</style>

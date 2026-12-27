@@ -1,0 +1,55 @@
+---
+// サイト共通のフッター：黒い帯に、ロゴ・メニュー・コピーライト。
+// トップページでは、CONTACTの大きな「LET'S TALK」がこの帯の上に立つ（文字の床になる）
+import Paw from "./Paw.astro";
+import { navigation, site } from "../data/site";
+import { url } from "../lib/url";
+
+interface Props {
+  /** トップページだけ true。メニューがページ内リンクになる */
+  home?: boolean;
+}
+const { home = false } = Astro.props;
+const href = (id: string) => (home ? `#${id}` : url(`/#${id}`));
+---
+
+<footer class="site-footer">
+  <a class="site-footer__logo" href={home ? "#top" : url("/")} aria-label={home ? `${site.name}（ページの先頭へ）` : `${site.name}（トップページへ）`}>
+    <Paw /><span>{site.name}</span>
+  </a>
+  <nav aria-label="フッターメニュー">
+    <ul class="site-footer__nav">
+      {navigation.map((item) => <li><a href={href(item.section)}>{item.label}</a></li>)}
+    </ul>
+  </nav>
+  <p class="site-footer__copyright">© {site.year} {site.name}</p>
+</footer>
+
+<style>
+  .site-footer {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 1rem 2.5rem;
+    align-items: center;
+    padding: clamp(1.25rem, 2.5vw, 2rem) var(--fv-gutter);
+    color: var(--white);
+    background: var(--black);
+    font-family: var(--font-grotesk), sans-serif;
+    line-height: 1.4;
+  }
+
+  .site-footer__logo { display: inline-flex; align-items: center; gap: 0.4em; justify-self: start; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem); font-weight: 900; letter-spacing: 0; }
+  .site-footer__logo :global(.paw) { width: 1.05em; height: auto; color: var(--fv-yellow); }
+
+  .site-footer__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 2rem; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; font-weight: 800; letter-spacing: 0.06em; }
+  .site-footer__nav a { transition: color 0.2s ease; }
+  .site-footer__nav a:hover { color: var(--fv-yellow); }
+
+  .site-footer__copyright { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; }
+
+  @media (max-width: 767px) {
+    .site-footer { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+    .site-footer__logo { justify-self: center; }
+    .site-footer__nav { gap: 0.5rem 1.5rem; }
+  }
+</style>

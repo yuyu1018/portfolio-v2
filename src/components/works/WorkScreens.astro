@@ -1,0 +1,80 @@
+---
+// 追加の画像（gallery）。PCの画像はブラウザの枠で2列、スマホの画像はスマホの枠で横に並べる。
+// PC・スマホそれぞれ、画像がまだない時は「ここに画像が入る」仮の枠を出す（PCは2つ、スマホは3つ）
+import { Image } from "astro:assets";
+import BrowserFrame from "./BrowserFrame.astro";
+import PhoneFrame from "./PhoneFrame.astro";
+import type { Work } from "../../lib/works";
+
+interface Props {
+  gallery: Work["data"]["gallery"];
+}
+const { gallery } = Astro.props;
+const pc = gallery.filter((item) => item.device === "pc");
+const sp = gallery.filter((item) => item.device === "sp");
+const pcDummies = pc.length === 0 ? ["下層ページの画像", "下層ページの画像"] : [];
+const spDummies = sp.length === 0 ? ["スマホ表示の画像", "スマホ表示の画像", "スマホ表示の画像"] : [];
+---
+
+<div class="screens">
+  <ul class="screens__pc">
+    {pc.map((item) => (
+      <li>
+        <BrowserFrame><Image src={item.image} alt={item.alt} widths={[600, 900, 1200]} sizes="(max-width: 767px) 92vw, 45vw" /></BrowserFrame>
+        {item.caption && <p class="screens__caption">{item.caption}</p>}
+      </li>
+    ))}
+    {pcDummies.map((label) => (
+      <li>
+        <BrowserFrame><div class="screens__dummy is-pc">{label}</div></BrowserFrame>
+        <p class="screens__caption">画像の説明（例：施工事例の一覧ページ）</p>
+      </li>
+    ))}
+  </ul>
+  <ul class="screens__sp">
+    {sp.map((item) => (
+      <li>
+        <PhoneFrame><Image src={item.image} alt={item.alt} widths={[300, 600]} sizes="(max-width: 767px) 44vw, 14rem" /></PhoneFrame>
+        {item.caption && <p class="screens__caption">{item.caption}</p>}
+      </li>
+    ))}
+    {spDummies.map((label) => (
+      <li>
+        <PhoneFrame><div class="screens__dummy is-sp">{label}</div></PhoneFrame>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .screens { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
+
+  .screens__pc,
+  .screens__sp { display: grid; margin: 0; padding: 0; list-style: none; }
+
+  .screens__pc { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 2.5vw, 2rem); }
+  /* スマホの枠は真ん中寄せで横に並べる（スマホ表示では2つずつ） */
+  .screens__sp { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1rem, 2.5vw, 2rem); }
+  .screens__sp > li { width: clamp(8rem, 40%, 13rem); }
+
+  /* 画像がまだない時の仮の枠 */
+  .screens__dummy {
+    display: grid;
+    place-items: center;
+    color: rgb(0 0 0 / 45%);
+    background: repeating-linear-gradient(135deg, #f4f4f2 0 0.75rem, #ebebe8 0.75rem 1.5rem);
+    font-family: var(--font-ja), sans-serif;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .screens__dummy.is-pc { aspect-ratio: 16 / 10; }
+  .screens__dummy.is-sp { height: 100%; padding: 1rem; text-align: center; }
+
+  .screens__caption { margin-top: 0.75rem; font-family: var(--font-ja), sans-serif; font-size: 0.875rem; font-weight: 700; text-align: center; }
+
+
+  @media (max-width: 767px) {
+    .screens__pc { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

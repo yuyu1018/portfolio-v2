@@ -1,0 +1,59 @@
+order: 2
+kind: original
+cardTitle: グリーンヒルホテル　リデザイン
+title: グリーンヒルホテルグループ リデザイン
+category: WEB SITE / REDESIGN
+eyebrow: 自主制作 / ホテルサイトリデザイン
+description: グリーンヒルホテルグループのWebサイトを自主制作でリデザイン。情報設計・デザイン・HTML・CSS・JavaScriptによる実装を担当しました。
+accent: blue
+thumbnail: ../../assets/images/works/work-greenhill-group-top.jpg
+thumbnailAlt: グリーンヒルホテルグループのリデザインサイト。客室写真の中央にロゴを配置したファーストビュー
+previewAlt: グリーンヒルホテルグループのリデザイン。客室写真の中央にロゴ、下部に空室検索を配置したファーストビュー
+scope: [Planning, Design, Coding]
+tech: [HTML, CSS, JavaScript, GSAP, Leaflet]
+lead: "駅前から海辺まで、\n4つの宿をひとつにつなぐ。"
+copy: 和歌山県の御坊・日高エリアで4つの宿泊施設を展開する、グリーンヒルホテルグループのトップページを自主制作でリデザインしました。既存サイトの情報を整理し、旅や仕事などの目的に合わせて宿を選べる構成と、宿泊予約への導線を見直しています。
+facts:
+  - label: 制作区分
+    value: 自主制作 / リデザイン
+  - label: 担当範囲
+    value: [情報設計, デザイン, コーディング]
+  - label: 使用技術
+    value: HTML / CSS / JavaScript / GSAP / Leaflet
+    en: true
+  - label: リデザイン
+    href: https://yuyu1018.github.io/greenhill-group-top/
+    linkText: リデザインサイトを見る
+  - label: 元サイト
+    href: https://hotel-greenhill.jp/
+    linkText: hotel-greenhill.jp
+points:
+  - title: "駅から海へ、\n一本の線で案内する。"
+    body: 「From the station to the sea.」をテーマに、御坊駅前から美浜の海辺までを一本の線で表現しました。線はスクロールに合わせて伸び、各セクションをつなぎます。生成りの背景と細い書体、ゆとりのある余白で、写真を引き立てるデザインにしています。
+  - title: "4つの施設を、\n比べながら選べるように。"
+    body: 4施設をタブで切り替えられるようにし、写真・設備・アクセス・特徴を同じ順序でまとめました。朝食や駐車場の有無はアイコンで示し、アクセス欄では4館の位置をひとつの地図で確認できます。
+  - title: "宿泊予約までの流れを、\nスムーズにつなぐ。"
+    body: ファーストビューに空室検索を置き、選んだ施設の予約サイトへ進めるようにしました。ヘッダーの予約ボタンからも、施設を選ぶモーダルを開けます。スマートフォンでは検索欄やメニューの並びを組み替え、小さな画面でも使いやすい形に調整しました。
+# SCREENS に出す画像（PCはブラウザの枠、スマホはスマホの枠）
+gallery:
+  - image: ../../assets/images/works/greenhill-redesign/pc-hotels.jpg
+    alt: ホテル一覧のセクション。4つの施設をタブで切り替え、写真と特徴を表示している
+    caption: 4施設をタブで切り替えるホテル一覧
+    device: pc
+  - image: ../../assets/images/works/greenhill-redesign/pc-access.jpg
+    alt: アクセスのセクション。4館の位置をまとめた地図と、施設ごとの住所・交通案内
+    caption: 4館の位置をひとつの地図で示したアクセス
+    device: pc
+  - image: ../../assets/images/works/greenhill-redesign/sp-top.jpg
+    alt: スマートフォンで見たファーストビュー。写真の上にロゴ、下に空室検索
+    device: sp
+  - image: ../../assets/images/works/greenhill-redesign/sp-hotels.jpg
+    alt: スマートフォンで見たホテル一覧。施設のタブを2列に並べている
+    device: sp
+  - image: ../../assets/images/works/greenhill-redesign/sp-access.jpg
+    alt: スマートフォンで見たアクセス。地図の下に施設ごとの案内
+    device: sp
+live:
+  text: リデザインしたサイトのデザインや動きも、ぜひご覧ください。
+  label: リデザインを見る
+  href: https://yuyu1018.github.io/greenhill-group-top/

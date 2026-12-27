@@ -1,0 +1,212 @@
+---
+// SERVICE：工程ごとの対応内容。フォルダ型のカード（色のタブに英語名、黒枠の本体にアイコンとサービス名）。
+// アイコンはFVの絵と同じ「太い黒線＋タブの色の塗り」（service/ServiceIcon.astro）。
+// WORKSの絞り込みタブと同じ形にそろえる。番号は付けない（STRENGTHの番号とかぶらないように）。
+// 見出しの下にリード文、PCは4枚を横一列（1199px以下は2列、スマホは横スクロール）、その下の真ん中に相談ボタン
+import SectionTitle from "../SectionTitle.astro";
+import ServiceIcon from "./service/ServiceIcon.astro";
+import ServiceCta from "./service/ServiceCta.astro";
+import ServiceSwipe from "./service/ServiceSwipe.astro";
+import { services } from "../../data/site";
+
+// タブの色（5つ目以降はくり返す）
+const tones = ["yellow", "blue", "red", "green"] as const;
+---
+
+<section class="service" id="service" aria-labelledby="service-title">
+  <div class="service__inner">
+    <SectionTitle en="SERVICE" ja="サービス" id="service-title" />
+
+    <div class="service__lead">
+      <p class="service__lead-title">まるっとでも、<br class="service__br" />部分的にでも。</p>
+      <p class="service__lead-text">コーディングのみのご依頼や、既存サイトの部分的な改修も承ります。<br class="service__br-pc" />ご予算や制作内容に応じて、柔軟に対応いたします。</p>
+    </div>
+
+    <ServiceSwipe />
+
+    <div class="service__scroller" tabindex="0" role="region" aria-label="サービス一覧">
+      <ul class="service__list">
+        {
+          services.map((item, index) => (
+            <li class="service__folder" data-tone={tones[index % tones.length]}>
+              <p class="service__tab" aria-hidden="true">{item.en}</p>
+              <div class="service__body">
+                <span class="service__sheet" aria-hidden="true" />
+                <span class="service__sheet is-color" aria-hidden="true" />
+                <ServiceIcon class="service__icon" name={item.icon} />
+                <h3 class="service__name">{item.name}</h3>
+                <p class="service__text">{item.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <ServiceCta />
+  </div>
+</section>
+
+<style>
+  .service {
+    color: var(--black);
+    background: var(--white);
+    font-family: var(--font-grotesk), var(--font-ja), sans-serif;
+  }
+
+  .service__inner {
+    width: min(100% - var(--v2-gutter) * 2, var(--v2-max));
+    margin-inline: auto;
+    padding-block: clamp(4.5rem, 9vw, 9rem);
+  }
+
+  [data-tone="yellow"] { --tone: var(--fv-yellow); --on-tone: var(--black); }
+  [data-tone="blue"] { --tone: var(--fv-blue); --on-tone: var(--on-blue); }
+  [data-tone="red"] { --tone: var(--fv-red); --on-tone: var(--black); }
+  [data-tone="green"] { --tone: var(--fv-green); --on-tone: var(--black); }
+
+  /* 見出しの下のリード文 */
+  .service__lead {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: clamp(1.5rem, 2.5vw, 2.25rem);
+    font-family: var(--font-ja), sans-serif;
+  }
+
+  .service__lead-title {
+    font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+    font-weight: 900;
+    line-height: 1.5;
+  }
+
+  .service__lead-text {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.9;
+    word-break: auto-phrase;
+  }
+
+  .service__br { display: none; }
+
+  /* 並び方：PCは4枚を横一列。1199px以下は2列。スマホは横スクロール */
+  .service__scroller { margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .service__scroller:focus-visible { outline: 3px solid var(--fv-blue); outline-offset: 4px; border-radius: 1rem; }
+
+  .service__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 1.6vw, 1.5rem);
+  }
+
+  /* フォルダ：色のタブに英語名、本体は黒枠。WORKSの絞り込みタブと同じ作り。
+     実績詳細のフォルダと同じく、右下に黒い影を落とし、本体の上から中の紙がのぞく。
+     filter の影はタブと本体をひとかたまりにして落とす。filter で重なりの基準ができるので、紙（z-index: -1）は本体の後ろに回る */
+  .service__folder { display: flex; flex-direction: column; filter: drop-shadow(0.4375rem 0.4375rem 0 var(--black)); }
+
+  .service__tab {
+    position: relative;
+    z-index: 1;
+    align-self: flex-start;
+    margin-bottom: -0.1875rem;
+    padding: 0.625rem 1.125rem calc(0.625rem + 0.1875rem);
+    color: var(--on-tone);
+    background: var(--tone);
+    border: 0.1875rem solid var(--black);
+    border-bottom: 0;
+    border-radius: 0.875rem 0.875rem 0 0;
+    font-size: clamp(0.875rem, 0.75rem + 0.3vw, 1.0625rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.06em;
+  }
+
+  .service__body {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.625rem;
+    min-height: clamp(15rem, 11rem + 6vw, 19rem);
+    padding: clamp(1.5rem, 2.2vw, 2.25rem);
+    background: var(--white);
+    border: 0.1875rem solid var(--black);
+    border-radius: 0 clamp(1.25rem, 2vw, 2rem) clamp(1.25rem, 2vw, 2rem) clamp(1.25rem, 2vw, 2rem);
+    transition: background-color 0.3s ease;
+  }
+
+  /* 本体の上からのぞく紙（白い紙と、タブと同じ色の紙を少し傾けて重ねる）。
+     タブの長さがカードごとに違うので、紙は右端から決まった幅で出してタブと重ならないようにする */
+  .service__sheet {
+    position: absolute;
+    z-index: -1;
+    top: -1.375rem;
+    right: 1rem;
+    width: 34%;
+    height: 3rem;
+    background: var(--white);
+    border: 0.1875rem solid var(--black);
+    border-bottom: 0;
+    border-radius: 0.5rem 0.5rem 0 0;
+    rotate: 2deg;
+  }
+
+  .service__sheet.is-color { top: -0.75rem; right: 2rem; width: 24%; background: var(--tone); rotate: -1.5deg; }
+
+  /* マウスを乗せると、本体がタブの色のうすい色になり、アイコンが少し傾く */
+  @media (hover: hover) {
+    .service__folder:hover .service__body { background: color-mix(in srgb, var(--tone) 22%, var(--white)); }
+    .service__folder:hover :global(.service__icon) { rotate: -10deg; }
+  }
+
+  .service__body :global(.service__icon) {
+    box-sizing: content-box;
+    margin-bottom: auto;
+    padding-bottom: 1.5rem;
+    /* 絵のようなアイコンなので大きめに（PCで最大96px） */
+    font-size: clamp(4.5rem, 3.5rem + 2vw, 6rem);
+    transition: rotate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .service__name {
+    font-family: var(--font-ja), sans-serif;
+    font-size: clamp(1.25rem, 1rem + 0.6vw, 1.625rem);
+    font-weight: 900;
+    line-height: 1.5;
+    word-break: auto-phrase;
+  }
+
+  .service__text {
+    font-family: var(--font-ja), sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.8;
+    word-break: auto-phrase;
+  }
+
+  /* 4枚が窮屈になる幅では2列に */
+  @media (max-width: 1199px) {
+    .service__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* スマホ：横にスクロール。1枚ずつ止まり、次のカードが少し見える */
+  @media (max-width: 767px) {
+    .service__scroller {
+      margin-inline: calc(var(--v2-gutter) * -1);
+      margin-top: 0.75rem;
+      padding: 0.5rem var(--v2-gutter) 1rem;
+      overflow-x: auto;
+      scroll-padding-inline: var(--v2-gutter);
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .service__list { grid-template-columns: none; grid-auto-columns: 80vw; grid-auto-flow: column; width: max-content; }
+    .service__list > :global(*) { scroll-snap-align: start; }
+    .service__br { display: inline; }
+    .service__br-pc { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .service__body, .service__body :global(.service__icon) { transition: none; }
+  }
+</style>

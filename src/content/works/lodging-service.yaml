@@ -1,0 +1,59 @@
+order: 1
+kind: client
+cardTitle: 宿泊施設の運営・清掃代行サービス
+title: 宿泊施設の運営・清掃代行サービス
+category: WEB SITE
+eyebrow: 実案件 / サービスサイト
+description: 宿泊施設の運営・清掃代行サービスサイトの制作実績。デザインからHTML・CSS・JavaScriptによる実装まで担当しました。
+accent: green
+thumbnail: ../../assets/images/works/work-lodging-service.png
+thumbnailAlt: 宿泊施設の運営・清掃サービスサイトのトップページ
+previewAlt: 宿泊施設の運営・清掃代行サービスサイトのトップページ
+scope: [Design, Coding, WordPress, Direction]
+tech: [HTML, CSS, JavaScript, WordPress]
+lead: "運営も、清掃も。\nサービスを伝えるWebサイト。"
+copy: 和歌山で宿泊施設の運営代行・清掃代行を行うサービスのWebサイトです。デザインからコーディング、クライアントとのやりとりまで、一貫して担当しました。
+facts:
+  - label: 制作区分
+    value: 実案件
+  - label: 担当範囲
+    value: [デザイン, コーディング, クライアント対応, WordPressオリジナルテーマ制作]
+  - label: 制作期間
+    value: 約1か月
+  - label: 使用技術
+    value: HTML / CSS / JavaScript / WordPress
+    en: true
+  - label: 公開サイト
+    href: https://hotel-greenhill.jp/minpaku/
+    linkText: hotel-greenhill.jp/minpaku/
+# 制作ポイントは仮文です。公開前に実際の制作内容へ差し替えてください。
+points:
+  - title: "知りたい情報へ、\n迷わずたどり着けるように。"
+    body: 運営代行と清掃代行、それぞれのサービス内容が伝わるように情報を整理。初めて訪れた方が「何を頼めるのか」を理解してから相談へ進める、分かりやすい流れを考えました。
+  - title: "安心感と、\n相談しやすい雰囲気を。"
+    body: 落ち着いたグリーンと明るい背景色を組み合わせ、やわらかく親しみやすい印象に。写真と余白のバランスを整えて、サービスの説明をじっくり読めるデザインを目指しました。
+  - title: "スマホでも、\n気持ちよく使えるように。"
+    body: 画面幅に合わせてレイアウトや文字の大きさを調整。スマートフォンでも説明を読みやすく、ボタンを押しやすくすることを意識して、HTML・CSS・JavaScriptで実装しました。
+# SCREENS に出す画像（PCはブラウザの枠、スマホはスマホの枠）
+gallery:
+  - image: ../../assets/images/works/lodging-service/pc-management.jpg
+    alt: 運営代行サービスのページ。見出しの下に、サービスの説明とおすすめの方
+    caption: 運営代行サービスのページ
+    device: pc
+  - image: ../../assets/images/works/lodging-service/pc-cleaning.jpg
+    alt: 清掃代行サービスのページ。見出しの下に、サービスの説明とおすすめの方
+    caption: 清掃代行サービスのページ
+    device: pc
+  - image: ../../assets/images/works/lodging-service/sp-top.jpg
+    alt: スマートフォンで見たトップページ。キャッチコピーと4つのサービスアイコン、無料相談ボタン
+    device: sp
+  - image: ../../assets/images/works/lodging-service/sp-management.jpg
+    alt: スマートフォンで見た運営代行サービスのページ
+    device: sp
+  - image: ../../assets/images/works/lodging-service/sp-cleaning.jpg
+    alt: スマートフォンで見た清掃代行サービスのページ
+    device: sp
+live:
+  text: 実際のサイトも、ぜひご覧ください。
+  label: 公開サイトを見る
+  href: https://hotel-greenhill.jp/minpaku/

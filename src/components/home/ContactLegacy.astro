@@ -1,0 +1,67 @@
+---
+import { Image } from "astro:assets";
+import chameleon from "../../assets/images/contact/contact-chameleon.png";
+import Arrow from "../Arrow.astro";
+import { url } from "../../lib/url";
+---
+
+<section class="contact section" id="contact" data-theme="green" aria-labelledby="contact-title">
+  <div class="contact__inner container">
+    <div class="contact__copy">
+      <p class="section-label" data-reveal>05 / CONTACT</p>
+      <h2 class="contact__title font-en" id="contact-title" data-reveal style="--delay: 1">
+        LET'S<br /><span>TALK!</span>
+      </h2>
+      <p class="contact__text" data-reveal style="--delay: 2">
+        Webサイト制作のご相談やご質問など、<br class="contact__break" />まずは気軽にお聞かせください。
+      </p>
+      <div data-reveal style="--delay: 3">
+        <a class="btn btn--light contact__button font-en" href={url("/contact")}>
+          <span>CONTACT ME</span>
+          <Arrow />
+        </a>
+      </div>
+    </div>
+
+    <div class="contact__art" data-reveal style="--delay: 2">
+      <Image src={chameleon} alt="舌を伸ばすカメレオンのイラスト" widths={[480, 968]} sizes="(max-width: 767px) 80vw, 40vw" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact { --label-dot: var(--yellow); overflow: hidden; }
+
+  .contact__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .contact__title {
+    margin-block: 1.5rem 2rem;
+    font-size: clamp(4.5rem, 2rem + 10vw, 11rem);
+    line-height: 0.85;
+    letter-spacing: -0.03em;
+  }
+
+  .contact__title span {
+    color: var(--paper);
+    -webkit-text-stroke: 3px var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 0.375rem 0.375rem 0 var(--ink);
+  }
+
+  .contact__text { margin-bottom: 2.5rem; font-size: clamp(1rem, 0.9rem + 0.3vw, 1.125rem); font-weight: 500; }
+
+  .contact__button { min-height: 4.25rem; padding-inline: 2.25rem; font-size: 1.25rem; letter-spacing: 0.08em; }
+
+  .contact__art :global(img) { width: 100%; max-width: 38rem; margin-left: auto; }
+
+  @media (max-width: 767px) {
+    .contact__inner { grid-template-columns: minmax(0, 1fr); }
+    .contact__break { display: none; }
+    .contact__art :global(img) { max-width: 24rem; margin-inline: auto 0; }
+  }
+</style>

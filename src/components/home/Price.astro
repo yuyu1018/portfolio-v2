@@ -1,0 +1,186 @@
+---
+import Arrow from "../Arrow.astro";
+import { prices } from "../../data/site";
+import { url } from "../../lib/url";
+---
+
+<section class="price section" id="price" data-theme="paper" aria-labelledby="price-title">
+  <div class="container">
+    <div class="price__top">
+      <header class="section-heading" data-reveal>
+        <p class="section-label">04 / PRICING</p>
+        <h2 class="section-title" id="price-title">PRICE<span class="dot" aria-hidden="true"></span></h2>
+      </header>
+
+      <div class="price__intro" data-reveal style="--delay: 1">
+        <p class="price__lead">つくりたいことに、<br />ちょうどいいプランを。</p>
+        <p class="price__draft"><span>仮料金</span>掲載中の金額・対応範囲はサンプルです。正式な料金は準備中です。</p>
+      </div>
+    </div>
+
+    <ul class="price__list">
+      {
+        prices.map((plan, index) => (
+          <li class="price-plan card" data-reveal style={`--delay: ${index % 2}`}>
+            <div class="price-plan__head">
+              <span class="price-plan__number font-en" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <p class="price-plan__category font-en">{plan.category}</p>
+                <h3 class="price-plan__name">{plan.name}</h3>
+              </div>
+            </div>
+            <p class="price-plan__amount">
+              <span class="font-en">{plan.amount}</span>
+              {plan.unit}
+            </p>
+            <p class="price-plan__text">{plan.text}</p>
+            <ul class="price-plan__scopes">
+              {plan.scopes.map((scope) => (
+                <li>{scope}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="price__footer" data-reveal>
+      <p>ページ数や必要な機能によって、お見積もりは変わります。<br />内容が決まっていない段階でも、お気軽にご相談ください。</p>
+      <a class="btn" href={url("/contact")}>
+        <span>制作の相談をする</span>
+        <Arrow />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .price { --label-dot: var(--red); --title-dot: var(--red); }
+
+  .price__top {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.5rem clamp(2rem, 6vw, 6rem);
+    align-items: end;
+    margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .price__top .section-heading { margin-bottom: 0; }
+
+  .price__lead {
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    font-weight: 900;
+    line-height: 1.6;
+  }
+
+  .price__draft {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-top: 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+  }
+
+  .price__draft span {
+    padding: 0.125rem 0.75rem;
+    color: var(--paper);
+    background: var(--red);
+    border: var(--border);
+    border-radius: 999px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .price__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .price-plan {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 1rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .price-plan__head { display: flex; align-items: center; gap: 1rem; }
+
+  .price-plan__number {
+    display: grid;
+    flex-shrink: 0;
+    width: 3.25rem;
+    height: 3.25rem;
+    place-items: center;
+    background: var(--yellow);
+    border: var(--border);
+    border-radius: 50%;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .price-plan:nth-child(2) .price-plan__number { background: var(--blue); }
+  .price-plan:nth-child(3) .price-plan__number { background: var(--green); }
+  .price-plan:nth-child(4) .price-plan__number { background: var(--red); }
+
+  .price-plan__category {
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+  }
+
+  .price-plan__name { font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem); }
+
+  .price-plan__amount {
+    padding-bottom: 1rem;
+    border-bottom: 2px dashed var(--line);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .price-plan__amount span {
+    margin-right: 0.25rem;
+    font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem);
+    letter-spacing: -0.01em;
+  }
+
+  .price-plan__text { font-weight: 500; }
+
+  .price-plan__scopes {
+    display: grid;
+    gap: 0.375rem;
+    padding: 0.875rem 1rem;
+    background: rgb(29 29 27 / 4%);
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+  }
+
+  .price__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 2rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    padding: clamp(1.5rem, 3vw, 2rem) clamp(1.5rem, 3vw, 2.5rem);
+    background: var(--yellow);
+    border: var(--border);
+    border-radius: var(--radius);
+    font-weight: 500;
+  }
+
+  @media (max-width: 959px) {
+    .price__top { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 767px) {
+    .price__list { grid-template-columns: minmax(0, 1fr); }
+    .price__footer .btn { width: 100%; }
+  }
+</style>

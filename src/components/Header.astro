@@ -1,0 +1,217 @@
+---
+import Paw from "./Paw.astro";
+import { navigation, site } from "../data/site";
+import { url } from "../lib/url";
+
+interface Props {
+  home?: boolean;
+}
+
+const { home = false } = Astro.props;
+const href = (id: string) => (home ? `#${id}` : url(`/#${id}`));
+---
+
+<header class="site-header">
+  <a class="site-header__logo" href={home ? "#top" : url("/")} aria-label={home ? `${site.name}（ページの先頭へ）` : `${site.name}（トップページへ）`}>
+    <Paw class="site-header__mark" />
+    <span>{site.name}</span>
+  </a>
+
+  <button class="menu-toggle" type="button" aria-controls="global-nav" aria-expanded="false" aria-label="メニューを開く">
+    <span></span><span></span>
+  </button>
+
+  <nav class="global-nav" id="global-nav" aria-label="メインナビゲーション">
+    <ul class="global-nav__list">
+      {
+        navigation.map((item) => (
+          <li>
+            <a class="global-nav__link" href={href(item.section)} data-section={item.section}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="contact-pill" href={url("/contact")}>
+      <span>CONTACT</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"></path></svg>
+    </a>
+  </nav>
+</header>
+
+<script>
+  import { initNavigation } from "../scripts/navigation";
+  initNavigation();
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    z-index: 100;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: var(--header-h);
+    padding-inline: var(--fv-gutter);
+    color: var(--black);
+    background: var(--white);
+    border-bottom: 2px solid var(--black);
+    font-family: var(--font-grotesk), var(--font-ja), sans-serif;
+  }
+
+  .site-header__logo {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-size: clamp(1.375rem, 3vw, 2rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .site-header__logo :global(.site-header__mark) {
+    width: 1.05em;
+    height: auto;
+    transition: transform 0.4s var(--ease);
+  }
+
+  @media (hover: hover) {
+    .site-header__logo:hover :global(.site-header__mark) { transform: rotate(-14deg) scale(1.08); }
+  }
+
+  .global-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 2.2vw, 2.5rem);
+  }
+
+  .global-nav__list {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 1.9vw, 2.25rem);
+  }
+
+  .global-nav__link {
+    position: relative;
+    display: block;
+    padding-block: 0.375rem;
+    font-size: clamp(0.9375rem, 0.35rem + 1.25vw, 1.2rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  .global-nav__link::after {
+    position: absolute;
+    right: 0;
+    bottom: -0.125rem;
+    left: 0;
+    height: 0.1875rem;
+    content: "";
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .global-nav__link:hover::after,
+  .global-nav__link[aria-current]::after { transform: scaleX(1); transform-origin: left; }
+
+  .contact-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    min-height: 2.15em;
+    padding: 0.35em 1em;
+    color: var(--black);
+    background: var(--fv-yellow);
+    border: 0.1875rem solid var(--black);
+    border-radius: 999px;
+    font-size: clamp(0.9375rem, 0.35rem + 1.25vw, 1.2rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: nowrap;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+
+  .contact-pill svg {
+    width: 0.85em;
+    height: 0.85em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.25s var(--ease);
+  }
+
+  @media (hover: hover) {
+    .contact-pill:hover { box-shadow: 0.25rem 0.25rem 0 var(--black); transform: translate(-0.125rem, -0.125rem); }
+    .contact-pill:hover svg { transform: translate(0.1em, -0.1em); }
+  }
+
+  .menu-toggle { display: none; }
+
+  @media (max-width: 959px) {
+    .menu-toggle {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: 3rem;
+      height: 3rem;
+      margin-right: -0.5rem;
+      padding: 0;
+      background: none;
+      border: 0;
+    }
+
+    .menu-toggle span {
+      position: absolute;
+      left: 50%;
+      width: 1.75rem;
+      height: 0.1875rem;
+      background: var(--black);
+      border-radius: 999px;
+      transform: translateX(-50%);
+      transition: top 0.25s ease, transform 0.25s ease;
+    }
+
+    .menu-toggle span:nth-child(1) { top: calc(50% - 0.375rem); }
+    .menu-toggle span:nth-child(2) { top: calc(50% + 0.1875rem); }
+    .menu-toggle[aria-expanded="true"] span { top: calc(50% - 0.09375rem); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateX(-50%) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { transform: translateX(-50%) rotate(-45deg); }
+
+    .global-nav {
+      position: fixed;
+      z-index: 1;
+      inset: 0;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2.5rem;
+      padding: var(--header-h) var(--fv-gutter) 2rem;
+      background: var(--white);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .global-nav.is-open { opacity: 1; visibility: visible; }
+
+    .global-nav__list { flex-direction: column; gap: 1.25rem; }
+
+    .global-nav__link,
+    .contact-pill { font-size: clamp(2rem, 9vw, 3.25rem); font-weight: 900; }
+
+    .contact-pill { border-width: 0.25rem; }
+
+    :global(body.is-menu-open) { overflow: hidden; }
+  }
+</style>

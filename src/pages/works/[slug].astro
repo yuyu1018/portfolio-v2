@@ -1,0 +1,28 @@
+---
+// 実績ページ。中身は components/works/WorkDetail.astro。実績のデータは src/content/works/〇〇.yaml
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import WorkDetail from "../../components/works/WorkDetail.astro";
+import type { Work } from "../../lib/works";
+
+export async function getStaticPaths() {
+  const works = (await getCollection("works")).sort((a, b) => a.data.order - b.data.order);
+  // 前後の実績はループさせる（最初の実績の「前」は最後の実績、最後の実績の「次」は最初の実績）
+  const n = works.length;
+  return works.map((work, index) => ({
+    params: { slug: work.id },
+    props: n > 1 ? { work, prev: works[(index - 1 + n) % n], next: works[(index + 1) % n] } : { work },
+  }));
+}
+
+interface Props {
+  work: Work;
+  prev?: Work;
+  next?: Work;
+}
+const { work, prev, next } = Astro.props;
+---
+
+<BaseLayout title={work.data.title} description={work.data.description} current="paper">
+  <WorkDetail work={work} prev={prev} next={next} />
+</BaseLayout>

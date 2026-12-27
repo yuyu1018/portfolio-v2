@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FirstView from "../components/home/FirstView.astro";
+import Works from "../components/home/Works.astro";
+import Ticker from "../components/home/Ticker.astro";
+import Strength from "../components/home/Strength.astro";
+import Service from "../components/home/Service.astro";
+import About from "../components/home/About.astro";
+import Contact from "../components/home/Contact.astro";
+---
+
+<BaseLayout home current="paper">
+  <FirstView />
+  <Ticker />
+  <Works />
+  <Strength />
+  <Service />
+  <About />
+  <Contact />
+</BaseLayout>
+
+<script>
+  import { initChameleonScroll } from "../scripts/chameleon";
+  initChameleonScroll();
+</script>

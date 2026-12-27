@@ -1,0 +1,233 @@
+---
+// 実績ページの中身。トップのWORKSの絞り込みタブ・SERVICEのカードと同じ「色のタブ付きフォルダ」でまとめる。
+//   上：戻るリンク・分類・実績名・担当範囲。その下にブラウザの枠に入れたサイトの画像
+//   OVERVIEW：キャッチ・説明・「サイトを見る」ボタンと、黒いタブ「DATA」のフォルダに概要の表（サイトへのリンクはボタンにあるので出さない）
+//   POINT：黄・青・赤のタブ「POINT 01〜03」のフォルダ
+//   SCREENS：追加の画像（gallery）。画像がまだない時は仮の枠
+//   最後に、前後の実績へのリンク（丸い矢印ボタンの控えめなページネーション。前後はループする）
+import { Image } from "astro:assets";
+import SectionTitle from "../SectionTitle.astro";
+import Arrow from "../Arrow.astro";
+import BrowserFrame from "./BrowserFrame.astro";
+import WorkFacts from "./WorkFacts.astro";
+import WorkScreens from "./WorkScreens.astro";
+import WorkPager from "./WorkPager.astro";
+import WorkBack from "./WorkBack.astro";
+import { lines, meta, newTab, no, sortScope, workHref, type Work } from "../../lib/works";
+
+interface Props {
+  work: Work;
+  prev?: Work;
+  next?: Work;
+}
+const { work, prev, next } = Astro.props;
+const { data } = work;
+const tones = ["yellow", "blue", "red", "green"] as const;
+// 概要の表には、サイトへのリンクの行を出さない（概要の「サイトを見る」ボタンと同じなので）
+const facts = data.facts.filter((fact) => !fact.href);
+---
+
+<div class="wa">
+  <section class="wa-hero" aria-labelledby="work-title">
+    <div class="wa__inner">
+      <WorkBack />
+      <div class="wa-hero__head">
+        <p class="wa-hero__meta">{meta(data.eyebrow)}</p>
+        <h1 class="wa-hero__title" id="work-title">{data.title}</h1>
+        <ul class="wa-scope" aria-label="担当範囲">{sortScope(data.scope).map((item) => <li>{item}</li>)}</ul>
+      </div>
+
+      <BrowserFrame class="wa-hero__shot">
+        <Image src={data.thumbnail} alt={data.previewAlt} widths={[640, 1000, 1400, 1800]} sizes="(max-width: 1248px) 92vw, 75rem" loading="eager" fetchpriority="high" />
+      </BrowserFrame>
+    </div>
+  </section>
+
+  <section class="wa-sec" aria-labelledby="work-overview">
+    <div class="wa__inner wa-overview">
+      <div class="wa-overview__copy">
+        <SectionTitle en="OVERVIEW" ja="概要" id="work-overview" />
+        <p class="wa-overview__lead">{lines(data.lead).map((line, i) => (<>{i > 0 && <br />}{line}</>))}</p>
+        <p class="wa-overview__text">{data.copy}</p>
+        <a class="wa-btn wa-overview__btn" href={workHref(data.live.href)} {...newTab}>
+          <span>{data.live.label}</span>
+          <Arrow direction="up-right" />
+          <span class="sr-only">（別タブで開きます）</span>
+        </a>
+      </div>
+      <div class="wa-folder is-data">
+        <p class="wa-folder__tab" aria-hidden="true">DATA</p>
+        <div class="wa-folder__body"><span class="wa-folder__sheet" aria-hidden="true"></span><span class="wa-folder__sheet is-color" aria-hidden="true"></span><WorkFacts facts={facts} /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wa-sec is-gray" aria-labelledby="work-point">
+    <div class="wa__inner">
+      <SectionTitle en="POINT" ja="制作で考えたこと" id="work-point" />
+      <ol class="wa-points">
+        {
+          data.points.map((point, index) => (
+            <li class="wa-folder is-point" data-tone={tones[index % tones.length]}>
+              <p class="wa-folder__tab" aria-hidden="true">POINT {no(index)}</p>
+              <div class="wa-folder__body">
+                <span class="wa-folder__sheet" aria-hidden="true"></span><span class="wa-folder__sheet is-color" aria-hidden="true"></span>
+                <h3 class="wa-point__title">{lines(point.title).map((line, i) => (<>{i > 0 && <br />}{line}</>))}</h3>
+                <p class="wa-point__text">{point.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="wa-sec is-last" aria-labelledby="work-screens">
+    <div class="wa__inner">
+      <SectionTitle en="SCREENS" ja="画面" id="work-screens" />
+      <div class="wa-screens"><WorkScreens gallery={data.gallery} /></div>
+    </div>
+  </section>
+
+  <WorkPager prev={prev} next={next} />
+</div>
+
+<style>
+  .wa { color: var(--black); background: var(--white); font-family: var(--font-ja), sans-serif; }
+
+  [data-tone="yellow"] { --accent: var(--fv-yellow); --on-accent: var(--black); }
+  [data-tone="blue"] { --accent: var(--fv-blue); --on-accent: var(--white); }
+  [data-tone="red"] { --accent: var(--fv-red); --on-accent: var(--black); }
+  [data-tone="green"] { --accent: var(--fv-green); --on-accent: var(--black); }
+
+  .wa__inner { width: min(100% - var(--v2-gutter) * 2, 75rem); margin-inline: auto; }
+
+  .wa-sec { padding-block: clamp(4.5rem, 9vw, 8rem); }
+  .wa-sec.is-gray { background: #f0f0ee; }
+  /* 最後のセクションは下の余白をなくし、ページネーションの上の余白（80〜100px）だけにする */
+  .wa-sec.is-last { padding-bottom: 0; }
+
+  /* ---------- 上：戻るリンク・分類・実績名・担当範囲・サイトの画像 ---------- */
+  .wa-hero { padding-block: clamp(2rem, 4vw, 3rem) 0; }
+
+  .wa-hero__head { margin-top: clamp(2rem, 4vw, 3rem); }
+
+  .wa-hero__meta { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.06em; }
+
+  .wa-hero__title {
+    margin-top: 0.5rem;
+    font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.35;
+    word-break: auto-phrase;
+  }
+
+  .wa-scope { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+
+  .wa-scope li {
+    padding: 0.3em 0.85em 0.32em;
+    background: #ededed;
+    border-radius: 999px;
+    font-family: var(--font-grotesk), sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 800;
+  }
+
+  /* 黒いボタン（サイトを見る） */
+  .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    padding: 1rem 2rem;
+    color: var(--white);
+    background: var(--black);
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 900;
+    white-space: nowrap;
+    transition: translate 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+
+  .wa-btn :global(.icon-arrow) { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: translate 0.25s var(--ease); }
+  .wa-btn:hover { translate: 0 -0.125rem; box-shadow: 0 0.25rem 0 var(--fv-yellow); }
+  .wa-btn:hover :global(.icon-arrow) { translate: 0.125rem -0.125rem; }
+
+  /* BrowserFrame（別の部品）に付けたクラスなので :global で指定する */
+  .wa-hero :global(.wa-hero__shot) { margin-top: clamp(2rem, 4vw, 3rem); }
+
+  /* ---------- フォルダ（色のタブ＋黒い太枠の本体。右下に黒い影、上から中の紙がのぞく） ---------- */
+  /* filter の影はタブと本体をひとかたまりにして落とす。filter で重なりの基準ができるので、紙（z-index: -1）は本体の後ろに回る */
+  .wa-folder { display: flex; flex-direction: column; filter: drop-shadow(0.4375rem 0.4375rem 0 var(--black)); }
+
+  .wa-folder__tab {
+    position: relative;
+    z-index: 1;
+    align-self: flex-start;
+    margin-bottom: -0.1875rem;
+    padding: 0.625rem 1.125rem calc(0.625rem + 0.1875rem);
+    color: var(--on-accent);
+    background: var(--accent);
+    border: 0.1875rem solid var(--black);
+    border-bottom: 0;
+    border-radius: 0.875rem 0.875rem 0 0;
+    font-family: var(--font-grotesk), sans-serif;
+    font-size: clamp(0.875rem, 0.75rem + 0.3vw, 1.0625rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.06em;
+  }
+
+  .wa-folder__body {
+    position: relative;
+    flex: 1;
+    padding: clamp(1.25rem, 2.5vw, 2.25rem);
+    background: var(--white);
+    border: 0.1875rem solid var(--black);
+    border-radius: 0 clamp(1.25rem, 2vw, 2rem) clamp(1.25rem, 2vw, 2rem) clamp(1.25rem, 2vw, 2rem);
+  }
+
+  /* 本体の上からのぞく紙（白い紙と、タブと同じ色の紙を少し傾けて重ねる） */
+  .wa-folder__sheet {
+    position: absolute;
+    z-index: -1;
+    top: -1.375rem;
+    right: 1.25rem;
+    left: 42%;
+    height: 3rem;
+    background: var(--white);
+    border: 0.1875rem solid var(--black);
+    border-bottom: 0;
+    border-radius: 0.5rem 0.5rem 0 0;
+    rotate: 2deg;
+  }
+
+  .wa-folder__sheet.is-color { top: -0.75rem; right: 2.75rem; left: 52%; background: var(--accent); rotate: -1.5deg; }
+
+  /* ---------- 概要 ---------- */
+  .wa-overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+
+  .wa-overview__lead { margin-top: clamp(1.75rem, 3vw, 2.5rem); font-size: clamp(1.375rem, 1rem + 1.2vw, 2rem); font-weight: 900; line-height: 1.6; }
+  .wa-overview__text { margin-top: 1.25rem; font-size: 0.9375rem; font-weight: 500; line-height: 2; }
+  .wa-overview__btn { margin-top: clamp(1.75rem, 3vw, 2.5rem); }
+
+  .wa-folder.is-data { --accent: var(--black); --on-accent: var(--white); margin-top: clamp(0rem, 3vw, 2.5rem); }
+
+  /* ---------- 制作で考えたこと ---------- */
+  .wa-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0; list-style: none; }
+
+  .wa-point__title { font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem); font-weight: 900; line-height: 1.6; }
+  .wa-point__text { margin-top: 1rem; font-size: 0.875rem; font-weight: 500; line-height: 1.9; }
+
+  .wa-screens { margin-top: clamp(2rem, 4vw, 3rem); }
+
+  @media (max-width: 1023px) {
+    .wa-overview { grid-template-columns: minmax(0, 1fr); }
+    .wa-points { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* スマホ：ボタンは横いっぱいで */
+  @media (max-width: 767px) {
+    .wa-btn { width: 100%; }
+  }
+</style>

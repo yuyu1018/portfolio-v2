@@ -1,0 +1,413 @@
+---
+// STRENGTH：3つの強み。左右分割＋スクロール連動。
+// セクションは薄いグレー。左のイラストは画面に止まったまま、背面に原色の図形を置く。
+// 右の強みを読み進めるたびに、イラストと図形が入れ替わる（丸→四角→三角。回りながら出てくる）
+import { Image } from "astro:assets";
+import SectionTitle from "../SectionTitle.astro";
+import Paw from "../Paw.astro";
+import { strengths } from "../../data/site";
+
+const no = (i: number) => String(i + 1).padStart(2, "0");
+// 強みごとの図形の形（4つ目以降はくり返す）
+const shapes = ["circle", "square", "triangle"] as const;
+const shapeOf = (i: number) => shapes[i % shapes.length];
+const shapeSvg = (shape: (typeof shapes)[number]) =>
+  shape === "circle"
+    ? '<circle cx="50" cy="50" r="46" />'
+    : shape === "square"
+      ? '<rect x="10" y="10" width="80" height="80" rx="4" />'
+      : '<path d="M50 10 92 86H8z" />';
+---
+
+<section class="strength" id="strength" aria-labelledby="strength-title" data-strength>
+  <div class="strength__inner">
+    <SectionTitle en="STRENGTH" ja="強み" id="strength-title" />
+
+    <div class="strength__grid">
+      <div class="strength__stage" aria-hidden="true">
+        <div class="strength__visual">
+          {
+            strengths.map((item, index) => (
+              <svg
+                class:list={["strength__shape", `is-${shapeOf(index)}`, { "is-active": index === 0 }]}
+                data-tone={item.tone}
+                viewBox="0 0 100 100"
+                set:html={shapeSvg(shapeOf(index))}
+              />
+            ))
+          }
+          {
+            strengths.map((item, index) => (
+              <Image
+                class:list={["strength__illust", { "is-active": index === 0 }]}
+                src={item.illust}
+                alt=""
+                widths={[600, 1100]}
+                sizes="34rem"
+              />
+            ))
+          }
+        </div>
+        <ol class="strength__dots">
+          {strengths.map((_, index) => <li class:list={{ "is-active": index === 0 }}>{no(index)}</li>)}
+        </ol>
+      </div>
+
+      <ol class="strength__list">
+        {
+          strengths.map((item, index) => (
+            <li class:list={["strength__step", { "is-active": index === 0 }]} data-index={index}>
+              {/* スマホでは止まるイラストを出さないので、強みごとに図形とイラストを置く */}
+              <span class="strength__mini" aria-hidden="true">
+                <svg
+                  class:list={["strength__mini-shape", `is-${shapeOf(index)}`]}
+                  data-tone={item.tone}
+                  viewBox="0 0 100 100"
+                  set:html={shapeSvg(shapeOf(index))}
+                />
+                <Image class="strength__mini-illust" src={item.illust} alt="" widths={[400, 800]} sizes="70vw" />
+              </span>
+              {/* 番号：「0」がカメレオンの目になり、右上に足跡が3つ */}
+              <span class="strength__no" aria-hidden="true">
+                <span class="strength__digits">
+                  {[...no(index)].map((d) =>
+                    d === "0" ? (
+                      <span class="strength__eye">
+                        0<span class="strength__pupil"></span>
+                      </span>
+                    ) : (
+                      d
+                    ),
+                  )}
+                </span>
+                <span class="strength__paws">
+                  <Paw />
+                  <Paw />
+                  <Paw />
+                </span>
+              </span>
+              <p class="strength__en">{item.en}</p>
+              <h3 class="strength__title">{item.title}</h3>
+              <p class="strength__text">{item.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .strength {
+    --gray: #f0f0ee;
+    --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    color: var(--black);
+    background: var(--gray);
+  }
+
+  .strength__inner {
+    width: min(100% - var(--v2-gutter) * 2, var(--v2-max));
+    margin-inline: auto;
+    padding-block: clamp(4.5rem, 9vw, 9rem);
+  }
+
+  .strength__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 7rem);
+    margin-top: clamp(2.5rem, 4vw, 3.5rem);
+  }
+
+  /* 左：画面に止まったままのイラスト */
+  .strength__stage {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1.5rem;
+    height: calc(100svh - var(--header-h) - 4rem);
+  }
+
+  .strength__visual {
+    position: relative;
+    width: min(100%, 34rem, 60svh);
+    aspect-ratio: 1;
+  }
+
+  /* 図形の色（黄・青・赤の原色） */
+  [data-tone="yellow"] { --tone: var(--fv-yellow); }
+  [data-tone="blue"] { --tone: var(--fv-blue); }
+  [data-tone="red"] { --tone: var(--fv-red); }
+
+  /* 図形と同じ色の線で、三角などの角を少し丸くする */
+  .strength__shape,
+  .strength__mini-shape {
+    fill: var(--tone);
+    stroke: var(--tone);
+    stroke-width: 6;
+    stroke-linejoin: round;
+    overflow: visible;
+  }
+
+  /* 図形は回りながら入れ替わる。前の図形は先へ回って消え、次の図形が手前から回って出てくる */
+  .strength__shape {
+    --turn: 0deg;
+    position: absolute;
+    inset: 4%;
+    width: 92%;
+    height: 92%;
+    opacity: 0;
+    scale: 0.2;
+    rotate: calc(var(--turn) - 90deg);
+    transition: opacity 0.3s ease, scale 0.6s var(--spring), rotate 0.6s var(--spring);
+  }
+
+  .strength__shape.is-square,
+  .strength__mini-shape.is-square { --turn: 8deg; }
+
+  .strength__shape.is-active { opacity: 1; scale: 1; rotate: var(--turn); }
+  .strength__shape.is-before { rotate: calc(var(--turn) + 90deg); }
+
+  /* イラストは図形の前に重ねる（正方形の絵を、図形と同じ大きさで重ねる） */
+  .strength__visual :global(.strength__illust) {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    translate: -50% 12%;
+    transition: opacity 0.35s ease, translate 0.5s var(--spring);
+  }
+
+  .strength__visual :global(.strength__illust.is-active) { opacity: 1; translate: -50% 0; }
+
+  /* 今どの強みか（01 02 03） */
+  .strength__dots {
+    display: flex;
+    gap: 0.875rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-grotesk), sans-serif;
+    font-size: clamp(0.9375rem, 0.8rem + 0.4vw, 1.25rem);
+    font-weight: 900;
+  }
+
+  .strength__dots li {
+    padding-bottom: 0.2em;
+    opacity: 0.3;
+    border-bottom: 0.1875rem solid transparent;
+    transition: opacity 0.3s ease, border-color 0.3s ease;
+  }
+
+  .strength__dots li.is-active { opacity: 1; border-color: currentColor; }
+
+  /* 右：読み進める強み */
+  .strength__list { margin: 0; padding: 0; list-style: none; }
+
+  .strength__step {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 80svh;
+    opacity: 0.25;
+    transition: opacity 0.4s ease;
+  }
+
+  .strength__step.is-active { opacity: 1; }
+
+  .strength__mini { display: none; }
+
+  /* ---------- 番号（黒い太字・50〜96px）。「0」がカメレオンの目、右上に足跡 ---------- */
+  .strength__no {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-self: flex-start;
+    padding-right: 1.3em;
+    font-family: var(--font-grotesk), sans-serif;
+    /* スマホは50px、PCは最大96px（1440pxの画面で約80px） */
+    font-size: clamp(3.125rem, 1.6rem + 3.8vw, 6rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .strength__digits { display: inline-block; rotate: -6deg; }
+
+  /* 「0」の穴に白目を敷き、その上に黒目。白目はときどきまばたきする */
+  .strength__eye { position: relative; display: inline-block; }
+
+  .strength__eye::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: 0.24em;
+    height: 0.44em;
+    background: var(--white);
+    border-radius: 50%;
+    translate: -50% -50%;
+    animation: strength-blink 5s ease-in-out infinite;
+  }
+
+  .strength__pupil {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.13em;
+    aspect-ratio: 1;
+    background: var(--black);
+    border-radius: 50%;
+    /* ふだんは左（イラストの方）を少し見上げる */
+    translate: calc(-50% - 0.045em) calc(-50% - 0.06em);
+  }
+
+  /* 足跡：右上へ3つ、少しずつ上がりながら並べる */
+  .strength__paws {
+    position: absolute;
+    top: -0.2em;
+    left: calc(100% - 0.95em);
+  }
+
+  .strength__paws :global(.paw) {
+    position: absolute;
+    width: 0.27em;
+    /* 共通スタイルの svg { max-width: 100% } で、幅0の親に合わせて消えないようにする */
+    max-width: none;
+    height: auto;
+    opacity: 0;
+  }
+
+  .strength__paws :global(.paw:nth-child(1)) { left: 0; top: 0.4em; rotate: 32deg; }
+  .strength__paws :global(.paw:nth-child(2)) { left: 0.36em; top: 0.12em; rotate: 46deg; }
+  .strength__paws :global(.paw:nth-child(3)) { left: 0.74em; top: -0.06em; rotate: 36deg; }
+
+  /* 今の強みになったとき：番号がくるっと出て、黒目がきょろきょろし、足跡が1つずつ歩いてくる */
+  .strength__step.is-active .strength__digits { animation: strength-pop 0.5s var(--spring) both; }
+  .strength__step.is-active .strength__pupil { animation: strength-look 1.2s ease-in-out both; }
+  .strength__step.is-active .strength__paws :global(.paw) { animation: strength-step 0.35s ease-out both; }
+  .strength__step.is-active .strength__paws :global(.paw:nth-child(1)) { animation-delay: 0.25s; }
+  .strength__step.is-active .strength__paws :global(.paw:nth-child(2)) { animation-delay: 0.5s; }
+  .strength__step.is-active .strength__paws :global(.paw:nth-child(3)) { animation-delay: 0.75s; }
+
+  /* 一度出た足跡は、今の強みでなくなっても残す */
+  .strength__step.is-seen .strength__paws :global(.paw) { opacity: 1; }
+
+  @keyframes strength-pop {
+    from { opacity: 0; scale: 0.6; rotate: -20deg; }
+    to { opacity: 1; scale: 1; rotate: -6deg; }
+  }
+
+  @keyframes strength-look {
+    0% { translate: -50% -50%; }
+    20% { translate: calc(-50% + 0.05em) calc(-50% + 0.08em); }
+    40% { translate: calc(-50% - 0.05em) calc(-50% + 0.08em); }
+    60% { translate: calc(-50% + 0.05em) calc(-50% - 0.08em); }
+    100% { translate: calc(-50% - 0.045em) calc(-50% - 0.06em); }
+  }
+
+  @keyframes strength-step {
+    from { opacity: 0; scale: 1.6; }
+    to { opacity: 1; scale: 1; }
+  }
+
+  @keyframes strength-blink {
+    0%, 92%, 100% { scale: 1 1; }
+    95% { scale: 1 0.1; }
+  }
+
+  /* JSが動かない時・動きを減らす設定の時は、足跡を最初から出しておく */
+  :global(html:not(.js)) .strength__paws :global(.paw) { opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .strength__paws :global(.paw) { opacity: 1; }
+  }
+
+  .strength__en {
+    margin-top: 1rem;
+    font-family: var(--font-grotesk), sans-serif;
+    font-size: clamp(0.8125rem, 0.75rem + 0.25vw, 1rem);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+  }
+
+  .strength__title {
+    margin-top: 0.75rem;
+    font-family: var(--font-ja), sans-serif;
+    font-size: clamp(1.5rem, 1rem + 2vw, 3rem);
+    font-weight: 900;
+    line-height: 1.4;
+  }
+
+  .strength__text {
+    max-width: 30em;
+    margin-top: 1.25rem;
+    font-size: clamp(0.9375rem, 0.85rem + 0.3vw, 1.125rem);
+    line-height: 2;
+  }
+
+  /* スマホ：止まるイラストはやめて、強みごとに図形とイラストを出す */
+  @media (max-width: 767px) {
+    .strength__grid { grid-template-columns: minmax(0, 1fr); }
+    .strength__stage { display: none; }
+    .strength__step { min-height: 0; opacity: 1; }
+    .strength__step + .strength__step { margin-top: clamp(3rem, 12vw, 4.5rem); }
+
+    .strength__mini {
+      position: relative;
+      display: block;
+      width: min(70%, 17rem);
+      aspect-ratio: 1;
+      margin-bottom: 1rem;
+    }
+
+    .strength__mini-shape { position: absolute; inset: 0; width: 100%; height: 100%; rotate: var(--turn, 0deg); }
+
+    .strength__mini :global(.strength__mini-illust) {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+</style>
+
+<script>
+  // 画面のまん中を通っている強みを「今の強み」にして、左の図形とイラストを切り替える
+  const root = document.querySelector<HTMLElement>("[data-strength]");
+  if (root) {
+    const steps = [...root.querySelectorAll<HTMLElement>(".strength__step")];
+    const shapes = [...root.querySelectorAll<SVGElement>(".strength__shape")];
+    const illusts = [...root.querySelectorAll<HTMLElement>(".strength__illust")];
+    const dots = [...root.querySelectorAll<HTMLElement>(".strength__dots li")];
+
+    // 番号の動きを「今の強み」になった瞬間に見せたいので、最初はどれも今の強みにしない
+    steps.forEach((s) => s.classList.remove("is-active"));
+
+    const activate = (index: number) => {
+      steps.forEach((s, i) => {
+        s.classList.toggle("is-active", i === index);
+        if (i === index) s.classList.add("is-seen");
+      });
+      dots.forEach((d, i) => d.classList.toggle("is-active", i === index));
+      illusts.forEach((m, i) => m.classList.toggle("is-active", i === index));
+      shapes.forEach((s, i) => {
+        s.classList.toggle("is-active", i === index);
+        s.classList.toggle("is-before", i < index);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) activate(Number((entry.target as HTMLElement).dataset.index ?? 0));
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    steps.forEach((s) => observer.observe(s));
+  }
+</script>

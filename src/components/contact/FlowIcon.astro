@@ -1,0 +1,65 @@
+---
+// ご依頼の流れのイラスト。SERVICEのアイコンと同じ「太い黒線＋色の塗り」で描く（色は --icon-fill）
+//   envelope … 01 お問い合わせ：赤い封がされた封筒
+//   plane    … 02 ご返信：点線の跡を残して飛ぶ紙飛行機
+//   talk     … 03 ヒアリング・お見積り：書類と吹き出し
+//   laptop   … 04 制作開始：コードが表示されたノートPC
+import type { HTMLAttributes } from "astro/types";
+
+export type FlowIconName = "envelope" | "plane" | "talk" | "laptop";
+
+interface Props extends HTMLAttributes<"svg"> {
+  name: FlowIconName;
+}
+const { name, class: className, ...rest } = Astro.props;
+
+// 64×64 で描く
+const tone = 'style="fill: var(--icon-fill)"';
+const white = 'fill="#fff"';
+const red = 'style="fill: var(--fv-red)"';
+const ink = 'fill="currentColor" stroke="none"';
+
+const paths: Record<FlowIconName, string> = {
+  // 封筒：ふたのV字と、下の折り目。V字の先に赤い封
+  envelope: `<rect x="5" y="15" width="54" height="37" rx="4" ${tone}/>
+  <path d="M9 48l16-14M55 48 39 34" fill="none" stroke-width="2.6"/>
+  <path d="M7 18l25 19 25-19" fill="none"/>
+  <circle cx="32" cy="37" r="5.5" ${red}/>`,
+
+  // 紙飛行機：上の翼は白、下の翼は色。うしろに点線の飛んだ跡
+  plane: `<path d="M4 60c4-1 8-4 11-8" fill="none" stroke-dasharray="0.1 6.5"/>
+  <path d="M59 6 24 36l7 20Z" ${tone}/>
+  <path d="M59 6 5 27l19 9Z" ${white}/>`,
+
+  // 書類（うしろ）と吹き出し（まえ）。吹き出しの中に「…」
+  talk: `<rect x="6" y="5" width="32" height="42" rx="3" ${white}/>
+  <path d="M13 15h18M13 22h18M13 29h11" fill="none" stroke-width="2.6"/>
+  <path d="M33 27h17a8 8 0 0 1 8 8v8a8 8 0 0 1-8 8h-6l-8 7v-7h-3a8 8 0 0 1-8-8v-8a8 8 0 0 1 8-8Z" ${tone}/>
+  <circle cx="35" cy="39" r="2.2" ${ink}/>
+  <circle cx="42" cy="39" r="2.2" ${ink}/>
+  <circle cx="49" cy="39" r="2.2" ${ink}/>`,
+
+  // ノートPC：白い画面にコード、キーボードの台が色
+  laptop: `<rect x="10" y="9" width="44" height="37" rx="4" ${white}/>
+  <path d="M17 19h9M30 19h13M21 26h15M17 33h8" fill="none" stroke-width="2.6"/>
+  <path d="M4 49h56l-4 8H8Z" ${tone}/>
+  <path d="M27 53h10" fill="none" stroke-width="2.6"/>`,
+};
+---
+
+<svg class:list={["flow-icon", className]} viewBox="0 0 64 64" aria-hidden="true" focusable="false" {...rest} set:html={paths[name]} />
+
+<style>
+  .flow-icon {
+    --icon-fill: var(--tone, var(--fv-yellow));
+    width: 1em;
+    max-width: none;
+    height: 1em;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

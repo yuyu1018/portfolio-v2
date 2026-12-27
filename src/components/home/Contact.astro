@@ -1,0 +1,119 @@
+---
+// CONTACT：FVのおかえし。黄色の全面に大きな「LET'S TALK」。
+// 左の「E」に男の子が腰かけて紙飛行機を右へ飛ばし、右の「K」にカメレオンが乗る。
+// 文字は、すぐ下に続くサイト共通のフッター（黒い帯・Footer.astro）を床にして立つ
+import { Image } from "astro:assets";
+import boy from "../../assets/images/contact/contact-boy.png";
+import chameleon from "../../assets/images/fv/fv-chameleon.png";
+import SectionTitle from "../SectionTitle.astro";
+import Arrow from "../Arrow.astro";
+import { url } from "../../lib/url";
+
+interface Props { id?: string }
+const { id = "contact" } = Astro.props;
+---
+
+<section class="ct-sign" id={id} aria-labelledby={`${id}-title`}>
+  <div class="ct-sign__copy">
+    <SectionTitle en="CONTACT" ja="お問い合わせ" id={`${id}-title`} />
+    <p class="ct-sign__text">Webサイト制作のご相談やご質問など、<br class="ct-sign__br" />まずはお気軽にお問い合わせください。</p>
+    <a class="ct-sign__btn" href={url("/contact")}><span>お問い合わせはこちら</span><Arrow /></a>
+  </div>
+
+  <div class="ct-sign__stage" aria-hidden="true">
+    <p class="ct-sign__big">
+      <span class="ct-sign__word">L<span class="ct-sign__seat">E<Image class="ct-sign__boy" src={boy} alt="" widths={[500, 990]} sizes="(max-width: 767px) 70vw, 36vw" /></span>T'S</span>
+      <span class="ct-sign__word">TAL<span class="ct-sign__perch">K<Image class="ct-sign__cham" src={chameleon} alt="" widths={[200, 400]} sizes="12vw" /></span></span>
+    </p>
+  </div>
+
+</section>
+
+<style>
+  .ct-sign {
+    --cap-top: 0.756em;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    /* すぐ下のフッターと合わせて、だいたい1画面に収まる高さ */
+    min-height: calc(100svh - var(--header-h) - 5.5rem);
+    overflow: hidden;
+    color: var(--black);
+    background: var(--fv-yellow);
+    font-family: var(--font-grotesk), var(--font-ja), sans-serif;
+  }
+
+  .ct-sign__copy {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    padding: clamp(4rem, 8vw, 7rem) var(--v2-gutter) 0;
+    text-align: center;
+  }
+
+  /* 見出しは他のセクションと同じ部品（SectionTitle）。このセクションは真ん中寄せなので、見出しも真ん中に */
+  .ct-sign__copy :global(.section-title-v2) { align-items: center; margin-bottom: clamp(0.25rem, 1vw, 0.75rem); }
+
+  .ct-sign__text { font-family: var(--font-ja), sans-serif; font-size: clamp(0.9375rem, 0.85rem + 0.3vw, 1.0625rem); font-weight: 500; line-height: 1.9; }
+  .ct-sign__br { display: none; }
+
+  .ct-sign__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    padding: 1.25rem 2.5rem;
+    color: var(--white);
+    background: var(--black);
+    border-radius: 999px;
+    font-family: var(--font-ja), sans-serif;
+    font-size: clamp(1rem, 0.9rem + 0.3vw, 1.125rem);
+    font-weight: 900;
+    transition: translate 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+
+  .ct-sign__btn :global(svg) { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .ct-sign__btn:hover { translate: 0 -0.125rem; box-shadow: 0 0.25rem 0 var(--white); }
+
+  /* 大きな文字。横幅いっぱい。文字の下端をセクションの下でわずかに切り、すぐ下の黒いフッターに立っているように見せる */
+  /* 飾りなのでクリックを受けない（文字の箱が下のフッターに重なり、メニューを押せなくなるため） */
+  .ct-sign__stage { position: relative; z-index: 1; display: grid; align-items: end; justify-items: center; padding: clamp(1.5rem, 4vw, 3rem) var(--fv-gutter) 0; pointer-events: none; }
+
+  .ct-sign__big {
+    margin-bottom: -0.05em;
+    padding-top: 1.02em;
+    font-size: calc((100vw - var(--fv-gutter) * 2) / 5.6);
+    font-weight: 900;
+    line-height: 0.78;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+
+  .ct-sign__word { display: inline-block; }
+  .ct-sign__word + .ct-sign__word { margin-left: 0.2em; }
+
+  .ct-sign__perch, .ct-sign__seat { position: relative; display: inline-block; }
+
+  /* 男の子（紙飛行機を投げる絵。990×700）：腰を「E」の真ん中より少し右に置き（左手が「E」の左端につく）、座面（絵の下から0.339）を文字の上端に合わせる。
+     紙飛行機と点線は、文字の上を右へ飛んでいく */
+  .ct-sign__seat :global(.ct-sign__boy) {
+    --h: 1.45em;
+    position: absolute; z-index: 2; left: 50%;
+    bottom: calc(var(--cap-top) - var(--h) * 0.339);
+    width: auto; max-width: none; height: var(--h);
+    transform: translateX(-15%);
+  }
+
+  /* カメレオン：「K」の上、左（男の子と紙飛行機の方）を向く */
+  .ct-sign__perch :global(.ct-sign__cham) {
+    position: absolute; z-index: 2; left: -0.02em;
+    bottom: calc(var(--cap-top) - 0.006em);
+    width: auto; max-width: none; height: 0.43em;
+  }
+
+  /* スマホは2行にして文字を大きく */
+  @media (max-width: 767px) {
+    .ct-sign__br { display: inline; }
+    .ct-sign__big { display: grid; justify-items: start; row-gap: 0.95em; font-size: calc((100vw - var(--fv-gutter) * 2) / 2.75); }
+    .ct-sign__word + .ct-sign__word { margin-left: 0; }
+  }
+</style>

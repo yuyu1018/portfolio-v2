@@ -1,0 +1,296 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import SectionTitle from "../SectionTitle.astro";
+import { url } from "../../lib/url";
+
+const works = (await getCollection("works")).sort((a, b) => a.data.order - b.data.order);
+const filters = [
+  { id: "all", label: "All", count: works.length },
+  { id: "client", label: "Client Work", count: works.filter((w) => w.data.kind === "client").length },
+  { id: "original", label: "Original", count: works.filter((w) => w.data.kind === "original").length },
+];
+// 担当範囲のタグは、YAMLに書いた順ではなく決まった順（情報設計→デザイン→…）で並べる
+const scopeOrder = ["Planning", "Design", "Coding", "WordPress", "Direction"];
+const sortScope = (scope: string[]) => [...scope].sort((a, b) => scopeOrder.indexOf(a) - scopeOrder.indexOf(b));
+// 「実案件 / サービスサイト」→「実案件 | サービスサイト」
+const meta = (eyebrow: string) => eyebrow.replace(/\s*\/\s*/g, " | ");
+---
+
+<section class="works-v2" id="works" aria-labelledby="works-title">
+  <div class="works-v2__inner">
+    <header class="works-v2__head">
+      <SectionTitle en="WORKS" ja="制作実績" id="works-title" />
+
+      <div class="works-v2__filters" role="group" aria-label="実績の絞り込み" hidden>
+        {
+          filters.map((filter, index) => (
+            <button class="works-v2__filter" type="button" data-filter={filter.id} aria-pressed={index === 0 ? "true" : "false"}>
+              {filter.label}
+              <span class="works-v2__count" aria-label={`${filter.count}件`}>({filter.count})</span>
+            </button>
+          ))
+        }
+      </div>
+    </header>
+
+    <p class="sr-only" id="works-status" aria-live="polite"></p>
+
+    <ul class="works-v2__grid">
+      {
+        works.map((work, index) => (
+          <li class="works-v2__item" data-kind={work.data.kind} data-reveal style={`--delay: ${index % 3}`}>
+            <a class="work-tile" href={url(`/works/${work.id}`)}>
+              <div class="work-tile__thumb">
+                <Image
+                  src={work.data.thumbnail}
+                  alt={work.data.thumbnailAlt}
+                  widths={[480, 720, 1000]}
+                  sizes="(max-width: 599px) 92vw, (max-width: 1023px) 46vw, 30vw"
+                />
+                {work.data.isNew && <span class="work-tile__new">NEW</span>}
+              </div>
+              <div class="work-tile__meta">
+                <p>{meta(work.data.eyebrow)}</p>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </div>
+              <h3 class="work-tile__title">{work.data.cardTitle}</h3>
+              <p class="sr-only">担当範囲：</p>
+              <ul class="work-tile__scope">
+                {sortScope(work.data.scope).map((item) => <li>{item}</li>)}
+              </ul>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>(".works-v2");
+  const group = root?.querySelector<HTMLElement>(".works-v2__filters");
+  if (root && group) {
+    const buttons = [...group.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+    const items = [...root.querySelectorAll<HTMLElement>(".works-v2__item")];
+    const status = root.querySelector<HTMLElement>("#works-status");
+    group.hidden = false;
+
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        let shown = 0;
+        for (const item of items) {
+          const match = filter === "all" || item.dataset.kind === filter;
+          item.hidden = !match;
+          if (match) {
+            shown++;
+            // 絞り込み後に表示し直したカードを、ふわっと出す
+            item.classList.remove("is-filtered-in");
+            void item.offsetWidth;
+            item.classList.add("is-filtered-in");
+          }
+        }
+        if (status) status.textContent = `${shown}件の実績を表示しています。`;
+      });
+    }
+  }
+</script>
+
+<style>
+  .works-v2 {
+    color: var(--black);
+    background: var(--white);
+    font-family: var(--font-grotesk), var(--font-ja), sans-serif;
+  }
+
+  .works-v2__inner {
+    width: min(100% - var(--v2-gutter) * 2, var(--v2-max));
+    margin-inline: auto;
+    padding-block: clamp(4.5rem, 9vw, 9rem);
+  }
+
+  .works-v2__head {
+    --tab-line: 0.1875rem;
+    display: grid;
+    gap: clamp(1.75rem, 3.5vw, 3rem);
+    margin-bottom: clamp(2rem, 3vw, 2.75rem);
+  }
+
+  /* フォルダの見出しのようなタブ。下の罫線に乗せ、選んだタブだけ罫線を切って下とつなげる */
+  .works-v2__filters {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(0.375rem, 1vw, 0.875rem);
+    padding-inline: clamp(0.75rem, 2.5vw, 2.5rem);
+    border-bottom: var(--tab-line) solid var(--black);
+  }
+
+  /* JSが使えない時は絞り込みを出さないので、見出しの下に罫線だけ引く */
+  .works-v2__filters[hidden] { display: block; height: 0; padding: 0; visibility: hidden; border: 0; }
+  .works-v2__head:has(.works-v2__filters[hidden]) { padding-bottom: 1.25rem; border-bottom: var(--tab-line) solid var(--black); }
+
+  .works-v2__filter {
+    display: inline-flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.3em;
+    min-width: 8.5em;
+    padding: 0.95em 1.4em 0.85em;
+    color: #4a4a4a;
+    background: #ececec;
+    border: var(--tab-line) solid var(--black);
+    border-bottom: 0;
+    border-radius: 0.875rem 0.875rem 0 0;
+    font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1.125rem);
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .works-v2__filter:hover { color: var(--black); background: var(--fv-yellow); }
+
+  /* 選んだタブ：白くして、罫線の上に重ねて隠す */
+  .works-v2__filter[aria-pressed="true"] {
+    margin-bottom: calc(var(--tab-line) * -1);
+    padding-bottom: calc(0.85em + var(--tab-line));
+    color: var(--black);
+    background: var(--white);
+  }
+
+  .works-v2__filter:focus-visible { outline: 3px solid var(--fv-blue); outline-offset: 3px; }
+
+  .works-v2__count { font-size: 0.65em; font-weight: 700; line-height: 1; }
+
+  @media (max-width: 599px) {
+    .works-v2__filters { padding-inline: 0.5rem; }
+    .works-v2__filter { flex: 1 1 0; min-width: 0; padding-inline: 0.25em; font-size: 0.8125rem; border-radius: 0.625rem 0.625rem 0 0; }
+  }
+
+  .works-v2__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(3rem, 5vw, 5rem) clamp(1.25rem, 2.3vw, 2.75rem);
+  }
+
+  .works-v2__item[hidden] { display: none; }
+
+  .works-v2__item.is-filtered-in { animation: works-in 0.5s var(--ease) both; }
+
+  @keyframes works-in {
+    from { opacity: 0; transform: translateY(1rem); }
+  }
+
+  .work-tile { display: block; }
+
+  .work-tile__thumb {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: #f2f2f2;
+    border: 0.1875rem solid var(--black);
+    border-radius: clamp(0.75rem, 1vw, 1rem);
+  }
+
+  .work-tile__thumb :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.6s var(--ease);
+  }
+
+  .work-tile__new {
+    position: absolute;
+    top: 0.625rem;
+    left: 0.625rem;
+    display: grid;
+    width: 3.75rem;
+    aspect-ratio: 1;
+    place-items: center;
+    background: var(--fv-yellow);
+    border: 0.125rem solid var(--black);
+    border-radius: 50%;
+    font-size: 0.8125rem;
+    font-weight: 800;
+  }
+
+  .work-tile__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: clamp(1rem, 1.4vw, 1.375rem);
+    font-family: var(--font-ja), sans-serif;
+    font-size: clamp(0.75rem, 0.7rem + 0.2vw, 0.9375rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .work-tile__meta svg {
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .work-tile__title {
+    margin-top: 0.5rem;
+    font-family: var(--font-ja), sans-serif;
+    font-size: clamp(1rem, 0.9rem + 0.35vw, 1.25rem);
+    font-weight: 700;
+    line-height: 1.6;
+    letter-spacing: 0.06em;
+  }
+
+  .work-tile__title {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+    transition: background-size 0.4s var(--ease);
+    width: fit-content;
+  }
+
+  /* 担当範囲のタグ */
+  .work-tile__scope {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.875rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .work-tile__scope li {
+    padding: 0.3em 0.85em 0.32em;
+    background: #ededed;
+    border-radius: 999px;
+    font-family: var(--font-grotesk), sans-serif;
+    font-size: clamp(0.75rem, 0.7rem + 0.15vw, 0.875rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+
+  @media (hover: hover) {
+    .work-tile:hover .work-tile__thumb :global(img) { transform: scale(1.04); }
+    .work-tile:hover .work-tile__meta svg { transform: translateX(0.375rem); }
+    .work-tile:hover .work-tile__title { background-size: 100% 2px; }
+  }
+
+  .work-tile:focus-visible { outline: none; }
+  .work-tile:focus-visible .work-tile__thumb { outline: 3px solid var(--fv-blue); outline-offset: 4px; }
+
+  @media (max-width: 1023px) {
+    .works-v2__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 599px) {
+    .works-v2__grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

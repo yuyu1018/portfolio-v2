@@ -1,0 +1,263 @@
+---
+// お問い合わせページ：手紙・郵便がモチーフ。
+// 薄いグレーの背景に、黒い枠線の白い便せん（フォーム）。右上にカメレオンの切手とサイト名入りの消印。
+// 送信できたら、封筒が閉じて飛んでいくアニメーションのあと、お礼のカードに切り替わる
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionTitle from "../components/SectionTitle.astro";
+import InquiryForm from "../components/contact/InquiryForm.astro";
+import InquiryFlow from "../components/contact/InquiryFlow.astro";
+import PostStamp from "../components/contact/PostStamp.astro";
+import SendEnvelope from "../components/contact/SendEnvelope.astro";
+import Arrow from "../components/Arrow.astro";
+import chameleon from "../assets/images/fv/fv-chameleon.png";
+import { inquiry, site } from "../data/site";
+import { url } from "../lib/url";
+---
+
+<BaseLayout title="お問い合わせ" description={`Webサイト制作のご相談やご質問はこちらから。${site.name}へのお問い合わせページです。`} current="paper">
+  <section class="ct" aria-labelledby="contact-title">
+    <div class="ct__inner">
+      <div class="ct__head">
+        <SectionTitle tag="h1" en="CONTACT" ja="お問い合わせ" id="contact-title" />
+        <p class="ct__lead">Webサイト制作のご相談やご質問など、お気軽にお問い合わせください。<br class="ct__br" />内容を確認し、{inquiry.reply}にメールでご返信します。</p>
+      </div>
+
+      <!-- 便せん（フォーム） -->
+      <div class="ct-letter" id="inquiry-letter">
+        <PostStamp class="ct-letter__stamp" />
+        <div class="ct-letter__head">
+          <p class="ct-letter__to"><span>TO</span>{site.name}</p>
+          <h2 class="ct-letter__title">フォームからのお問い合わせ</h2>
+        </div>
+        <InquiryForm />
+      </div>
+
+      <!-- 送信できた時のお礼（アニメーションのあとに出す） -->
+      <div class="ct-thanks" id="inquiry-thanks" tabindex="-1" hidden>
+        <Image class="ct-thanks__cham" src={chameleon} alt="" widths={[200, 400]} sizes="7rem" />
+        <p class="ct-thanks__en" aria-hidden="true">THANK YOU!</p>
+        <h2 class="ct-thanks__title">送信しました</h2>
+        <p class="ct-thanks__text">お問い合わせありがとうございます。<br />内容を確認し、{inquiry.reply}にメールでご返信します。</p>
+        <a class="ct-thanks__btn" href={url("/")}><span>トップへ戻る</span><Arrow /></a>
+      </div>
+
+      <div class="ct__flow">
+        <InquiryFlow />
+      </div>
+
+      <p class="ct__mail">メールでのお問い合わせは <a href={`mailto:${site.email}`}>{site.email}</a> まで</p>
+    </div>
+  </section>
+
+  <SendEnvelope />
+</BaseLayout>
+
+<script>
+  // 送信できたら：封筒のアニメーション → お礼のカード。動きを減らす設定の時は、すぐにお礼のカードを出す
+  const form = document.querySelector<HTMLFormElement>("#inquiry-form");
+  const letter = document.querySelector<HTMLElement>("#inquiry-letter");
+  const thanks = document.querySelector<HTMLElement>("#inquiry-thanks");
+  const fx = document.querySelector<HTMLElement>("#inquiry-fx");
+
+  if (form && letter && thanks) {
+    const headerHeight = () => document.querySelector<HTMLElement>(".site-header")?.offsetHeight ?? 0;
+
+    // 便せんをお礼のカードに入れかえ、お礼のカードが見える位置へ移る
+    const swap = () => {
+      letter.hidden = true;
+      thanks.hidden = false;
+      const top = thanks.getBoundingClientRect().top + window.scrollY - headerHeight() - 96;
+      window.scrollTo({ top: Math.max(top, 0), behavior: "instant" });
+    };
+
+    const finish = () => {
+      thanks.classList.add("is-shown");
+      thanks.focus({ preventScroll: true });
+    };
+
+    const play = () => {
+      if (!fx || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        swap();
+        finish();
+        return;
+      }
+      fx.hidden = false;
+      fx.classList.add("is-playing");
+      // 封筒が画面をおおっているあいだに、うしろを入れかえる
+      window.setTimeout(swap, 450);
+      window.setTimeout(() => {
+        fx.classList.remove("is-playing");
+        fx.hidden = true;
+        finish();
+      }, 3000);
+    };
+
+    form.addEventListener("inquiry:sent", play, { once: true });
+
+    // 確認用：開発中だけ、URLの最後に ?sent を付けると送信せずにアニメーションを見られる
+    if (import.meta.env.DEV && new URLSearchParams(window.location.search).has("sent")) {
+      window.setTimeout(play, 800);
+    }
+  }
+</script>
+
+<style>
+  .ct {
+    color: var(--black);
+    background: #f0f0ee;
+  }
+
+  .ct__inner {
+    /* 便せんのうしろの1枚（z-index: -1）を、グレーの背景より前に出すため */
+    isolation: isolate;
+    width: min(100% - var(--v2-gutter) * 2, 58rem);
+    margin-inline: auto;
+    padding-block: clamp(3rem, 7vw, 6rem) clamp(4.5rem, 9vw, 8rem);
+  }
+
+  .ct__lead {
+    margin-top: clamp(1.25rem, 2vw, 1.75rem);
+    font-family: var(--font-ja), sans-serif;
+    font-size: clamp(0.9375rem, 0.85rem + 0.3vw, 1.0625rem);
+    font-weight: 500;
+    line-height: 1.9;
+    word-break: auto-phrase;
+  }
+
+  /* ---------- 便せん：白い紙に黒い枠線。うしろにもう1枚、少し傾けて重ねる ---------- */
+  .ct-letter {
+    position: relative;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding: clamp(1.5rem, 5vw, 4rem);
+    background: var(--white);
+    border: 0.1875rem solid var(--black);
+    border-radius: 0.75rem;
+  }
+
+  .ct-letter::before {
+    content: "";
+    position: absolute;
+    inset: -0.1875rem;
+    z-index: -1;
+    background: var(--white);
+    border: 0.1875rem solid var(--black);
+    border-radius: 0.75rem;
+    rotate: 1.25deg;
+    translate: 0.375rem 0.25rem;
+  }
+
+  .ct-letter[hidden] { display: none; }
+
+  /* 切手は右上 */
+  .ct-letter :global(.ct-letter__stamp) {
+    position: absolute;
+    top: clamp(1.25rem, 3vw, 2.25rem);
+    right: clamp(1.25rem, 3vw, 2.25rem);
+  }
+
+  .ct-letter__head {
+    display: grid;
+    gap: 0.625rem;
+    min-height: 9rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    padding-right: 12rem;
+  }
+
+  .ct-letter__to {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-grotesk), sans-serif;
+    font-size: clamp(1.75rem, 1rem + 2.4vw, 2.75rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: 0;
+  }
+
+  .ct-letter__to span { padding: 0.3125rem 0.625rem 0.25rem; color: var(--white); background: var(--black); border-radius: 999px; font-size: 0.75rem; line-height: 1.2; letter-spacing: 0.1em; }
+
+  .ct-letter__title { font-family: var(--font-ja), sans-serif; font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem); font-weight: 900; line-height: 1.5; }
+
+  /* ---------- 送信後のお礼のカード（カメレオンが上のふちに乗る） ---------- */
+  .ct-thanks {
+    --cham-h: clamp(4.5rem, 3.5rem + 3vw, 6.5rem);
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    margin-top: calc(var(--cham-h) + clamp(2rem, 4vw, 3rem));
+    padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4rem);
+    background: var(--white);
+    border: 0.1875rem solid var(--black);
+    border-radius: 0.75rem;
+    font-family: var(--font-ja), sans-serif;
+    text-align: center;
+  }
+
+  .ct-thanks[hidden] { display: none; }
+  .ct-thanks:focus { outline: none; }
+  .ct-thanks.is-shown { animation: ct-thanks-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+  .ct-thanks :global(.ct-thanks__cham) {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 0.1875rem - 0.06rem);
+    width: auto;
+    max-width: none;
+    height: var(--cham-h);
+    translate: -50% 0;
+  }
+
+  .ct-thanks__en {
+    color: var(--white);
+    font-family: var(--font-grotesk), sans-serif;
+    font-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1;
+    -webkit-text-stroke: clamp(1.5px, 1vw, 4px) var(--black);
+    paint-order: stroke fill;
+  }
+
+  .ct-thanks__title { font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem); font-weight: 900; line-height: 1.5; }
+  .ct-thanks__text { font-size: 0.9375rem; font-weight: 500; line-height: 1.9; word-break: auto-phrase; }
+
+  .ct-thanks__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    padding: 1.125rem 2.25rem;
+    color: var(--white);
+    background: var(--black);
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 900;
+    transition: translate 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+
+  .ct-thanks__btn :global(svg) { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .ct-thanks__btn:hover { translate: 0 -0.125rem; box-shadow: 0 0.25rem 0 var(--fv-yellow); }
+
+  @keyframes ct-thanks-in {
+    from { opacity: 0; scale: 0.9; }
+    to { opacity: 1; scale: 1; }
+  }
+
+  /* ---------- 便せんの下：ご依頼の流れとメール ---------- */
+  .ct__flow { margin-top: clamp(4rem, 8vw, 6rem); }
+
+  .ct__mail { margin-top: clamp(2.5rem, 5vw, 3.5rem); font-family: var(--font-ja), sans-serif; font-size: 0.9375rem; font-weight: 500; text-align: center; }
+  .ct__mail a { font-family: var(--font-grotesk), sans-serif; font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+
+  @media (max-width: 767px) {
+    .ct__br { display: none; }
+    .ct-letter::before { rotate: 1deg; translate: 0.25rem 0.25rem; }
+    /* スマホは切手の下から書きはじめる */
+    .ct-letter__head { min-height: 0; padding-top: 7.75rem; padding-right: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ct-thanks.is-shown { animation: none; }
+  }
+</style>

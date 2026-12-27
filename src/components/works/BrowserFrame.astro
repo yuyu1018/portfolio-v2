@@ -1,0 +1,39 @@
+---
+// ブラウザの画面のような枠（黒い太線、上のバーに3つの丸）。中に制作したサイトの画像を入れる
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+
+<div class:list={["browser", className]}>
+  <div class="browser__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="browser__screen"><slot /></div>
+</div>
+
+<style>
+  .browser {
+    overflow: hidden;
+    background: var(--white);
+    border: 0.1875rem solid var(--black);
+    border-radius: 0.875rem;
+  }
+
+  .browser__bar {
+    display: flex;
+    gap: 0.4375rem;
+    padding: 0.625rem 0.875rem;
+    border-bottom: 0.1875rem solid var(--black);
+  }
+
+  .browser__bar span {
+    width: 0.75rem;
+    height: 0.75rem;
+    background: var(--fv-red);
+    border: 2px solid var(--black);
+    border-radius: 50%;
+  }
+
+  .browser__bar span:nth-child(2) { background: var(--fv-yellow); }
+  .browser__bar span:nth-child(3) { background: var(--fv-blue); }
+
+  .browser__screen :global(img) { display: block; width: 100%; height: auto; }
+</style>

@@ -1,0 +1,44 @@
+---
+// 新デザインのセクション見出し（白抜きの英字＋小さな日本語）
+interface Props {
+  en: string;
+  ja: string;
+  id: string;
+  /** ページの一番大きな見出しにするときは h1 */
+  tag?: "h1" | "h2";
+}
+const { en, ja, id, tag: Tag = "h2" } = Astro.props;
+---
+
+<Tag class="section-title-v2" id={id}>
+  <span class="section-title-v2__ja">{ja}</span>
+  <span class="section-title-v2__en" aria-hidden="true">{en}</span>
+  <span class="sr-only">（{en}）</span>
+</Tag>
+
+<style>
+  .section-title-v2 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(0.5rem, 1vw, 0.875rem);
+    font-family: var(--font-grotesk), var(--font-ja), sans-serif;
+  }
+
+  .section-title-v2__en {
+    color: var(--white);
+    font-size: clamp(2.75rem, 1.5rem + 4.4vw, 5.5rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: 0.01em;
+    -webkit-text-stroke: clamp(1.5px, 1.15vw, 4px) var(--black);
+    paint-order: stroke fill;
+  }
+
+  .section-title-v2__ja {
+    font-family: var(--font-ja), sans-serif;
+    font-size: clamp(0.8125rem, 0.7rem + 0.3vw, 1rem);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+</style>

@@ -1,0 +1,58 @@
+order: 3
+kind: original
+cardTitle: 木和工務店
+title: 木和工務店
+category: WEB SITE / ORIGINAL DESIGN
+eyebrow: 自主制作 / 工務店サイト
+description: 架空の工務店「木和工務店」のWebサイトを自主制作。写真と余白を活かしたデザイン、9ページの情報設計、HTML・CSS・JavaScriptによる実装を紹介します。
+accent: yellow
+thumbnail: ../../assets/images/works/work-kiwa-komuten.jpg
+thumbnailAlt: 木和工務店のWebサイト。木の階段の写真と明朝体、余白を活かしたトップページ
+previewAlt: 木和工務店のトップページ。木の階段の写真と、明朝体や余白を活かしたデザイン
+scope: [Planning, Design, Coding]
+tech: [HTML, CSS, JavaScript]
+lead: "木のぬくもりを、\n写真と余白で伝える。"
+copy: 架空の工務店「木和工務店」のWebサイトを自主制作しました。自然素材の家づくりを伝えるため、写真・明朝体・余白を中心にデザイン。TOPだけでなく、家づくりの考え方、施工事例、お知らせ、見学会・相談会まで、全9ページの情報設計と実装を行いました。
+facts:
+  - label: 制作区分
+    value: 自主制作 / 架空の工務店サイト
+  - label: 担当範囲
+    value: [情報設計, デザイン, コーディング]
+  - label: ページ数
+    value: 9ページ
+  - label: 使用技術
+    value: HTML / CSS / JavaScript
+    en: true
+  - label: デモサイト
+    href: /demos/kiwa-komuten/index.html
+    linkText: 制作したサイトを見る
+points:
+  - title: "家づくりの空気感を、\n静かなデザインで伝える。"
+    body: 木の質感や自然光が伝わる写真を大きく配置し、明朝体と落ち着いた色、ゆとりのある余白を組み合わせました。縦書きの見出しや控えめな線画、和紙のような背景を使い、住まいの雰囲気をゆっくりと感じられるデザインにしています。
+  - title: "想いを知り、実例を見て、\n相談へ進める構成に。"
+    body: 家づくりへの想い、施工事例、見学会・相談会の順に情報をたどれるよう、一覧と詳細ページを整理しました。施工事例にはカテゴリの絞り込みを設け、各ページの末尾には共通の見学会案内とお問い合わせを配置しています。
+  - title: "画面が変わっても、\n心地よく読めるように。"
+    body: 文字と画像の大きさに上下限を設け、画面幅に合わせてレイアウトと行間を調整しました。写真や文章のゆっくりした表示、画面中央の項目を強調する家づくりの流れを実装し、動きを減らす設定やキーボード操作にも対応しています。
+# SCREENS に出す画像（PCはブラウザの枠、スマホはスマホの枠）
+gallery:
+  - image: ../../assets/images/works/kiwa-komuten/pc-works.jpg
+    alt: 施工事例の一覧ページ。カテゴリの絞り込みと、事例の写真の一覧
+    caption: 施工事例の一覧ページ（カテゴリで絞り込み）
+    device: pc
+  - image: ../../assets/images/works/kiwa-komuten/pc-philosophy.jpg
+    alt: 家づくりへの想いのページ。見出しと文章の下に、和室の大きな写真
+    caption: 家づくりへの想いのページ
+    device: pc
+  - image: ../../assets/images/works/kiwa-komuten/sp-top.jpg
+    alt: スマートフォンで見たトップページ。縦書きのキャッチコピーと線画、室内の写真
+    device: sp
+  - image: ../../assets/images/works/kiwa-komuten/sp-works.jpg
+    alt: スマートフォンで見た施工事例の一覧ページ
+    device: sp
+  - image: ../../assets/images/works/kiwa-komuten/sp-events.jpg
+    alt: スマートフォンで見た見学会・相談会の一覧ページ
+    device: sp
+live:
+  text: TOPから各下層ページまで、デザインや動きもぜひご覧ください。
+  label: デモサイトを見る
+  href: /demos/kiwa-komuten/index.html

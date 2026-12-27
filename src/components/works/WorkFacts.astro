@@ -1,0 +1,92 @@
+---
+// 実績の概要の表（制作区分・担当範囲・使用技術・URLなど）。ABOUTのスタッフ証と同じ「黒いラベル＋1pxの区切り線」
+import Arrow from "../Arrow.astro";
+import { newTab, workHref, type Work } from "../../lib/works";
+
+interface Props {
+  facts: Work["data"]["facts"];
+  class?: string;
+}
+const { facts, class: className } = Astro.props;
+---
+
+<dl class:list={["facts", className]}>
+  {
+    facts.map((fact) => (
+      <div class="facts__row">
+        <dt>{fact.label}</dt>
+        <dd class:list={{ "is-en": fact.en }}>
+          {fact.href ? (
+            <a href={workHref(fact.href)} {...newTab}>
+              {fact.linkText ?? fact.href}
+              <Arrow direction="up-right" />
+              <span class="sr-only">（別タブで開きます）</span>
+            </a>
+          ) : Array.isArray(fact.value) ? (
+            fact.value.map((item, i) => (
+              <>
+                <span class="facts__nowrap">
+                  {item}
+                  {i < fact.value!.length - 1 && " /"}
+                </span>{" "}
+              </>
+            ))
+          ) : (
+            fact.value
+          )}
+        </dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .facts { margin: 0; font-family: var(--font-ja), sans-serif; }
+
+  .facts__row {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: 0.875rem;
+  }
+
+  .facts__row:first-child { padding-top: 0; }
+  .facts__row:last-child { padding-bottom: 0; }
+  .facts__row + .facts__row { border-top: 1px solid var(--black); }
+
+  dt {
+    justify-self: start;
+    padding: 0.3125rem 0.75rem 0.25rem;
+    color: var(--white);
+    background: var(--black);
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+  }
+
+  dd { margin: 0; font-size: 0.9375rem; font-weight: 500; line-height: 1.7; }
+  dd.is-en { font-family: var(--font-grotesk), var(--font-ja), sans-serif; font-weight: 700; }
+
+  /* 項目の途中ではなるべく改行しない（入りきらない長い項目だけ、中で折り返す） */
+  .facts__nowrap { display: inline-block; }
+
+  dd a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+    overflow-wrap: anywhere;
+  }
+
+  dd a :global(.icon-arrow) { flex: none; width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  @media (max-width: 599px) {
+    .facts__row { grid-template-columns: 6.25rem minmax(0, 1fr); gap: 0.75rem; }
+  }
+</style>

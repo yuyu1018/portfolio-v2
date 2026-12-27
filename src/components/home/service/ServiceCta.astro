@@ -1,0 +1,81 @@
+---
+// SERVICEのカードの下、真ん中に置く相談ボタン。ボタンの上にカメレオンがちょこんと乗っている
+import { Image } from "astro:assets";
+import Arrow from "../../Arrow.astro";
+import chameleon from "../../../assets/images/fv/fv-chameleon.png";
+import { url } from "../../../lib/url";
+---
+
+<div class="svc-cta">
+  <a class="svc-cta__btn" href={url("/contact")}>
+    <span>制作の相談をする</span>
+    <Arrow />
+    <Image class="svc-cta__cham" src={chameleon} alt="" widths={[160, 320]} sizes="6rem" />
+  </a>
+</div>
+
+<style>
+  .svc-cta {
+    display: flex;
+    justify-content: center;
+    /* 上にカメレオンが乗るぶん、少し広めにあける */
+    margin-top: clamp(4.5rem, 7vw, 6rem);
+  }
+
+  .svc-cta__btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 2.5rem;
+    color: var(--white);
+    background: var(--black);
+    border: 0.1875rem solid var(--black);
+    border-radius: 999px;
+    font-family: var(--font-ja), sans-serif;
+    font-size: clamp(1rem, 0.9rem + 0.3vw, 1.125rem);
+    font-weight: 900;
+    white-space: nowrap;
+    transition: translate 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+
+  .svc-cta__btn :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .svc-cta__btn:focus-visible { outline: 3px solid var(--fv-blue); outline-offset: 4px; }
+
+  /* ボタンの右上に乗るカメレオン（足がボタンのふちに乗る） */
+  .svc-cta__btn :global(.svc-cta__cham) {
+    position: absolute;
+    right: 1.25rem;
+    bottom: calc(100% - 0.375rem);
+    width: 4.75rem;
+    max-width: none;
+    height: auto;
+    pointer-events: none;
+    transform-origin: 50% 100%;
+    transition: rotate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @media (hover: hover) {
+    .svc-cta__btn:hover { translate: 0 -0.125rem; box-shadow: 0 0.25rem 0 var(--fv-yellow); }
+    .svc-cta__btn:hover :global(svg) { transform: translateX(0.25rem); }
+    .svc-cta__btn:hover :global(.svc-cta__cham) { rotate: -8deg; }
+  }
+
+  @media (max-width: 767px) {
+    .svc-cta { margin-top: 4rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .svc-cta__btn, .svc-cta__btn :global(svg), .svc-cta__btn :global(.svc-cta__cham) { transition: none; }
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+// スタッフ証をさげるストラップとクリップ（飾り）
+// ストラップの長さは --strap-h で変える
+import { site } from "../../../data/site";
+
+const words = Array.from({ length: 16 }, () => site.name).join(" ・ ");
+---
+
+<span class="lanyard" aria-hidden="true">
+  <span class="lanyard__strap"><span>{words}</span></span>
+  <span class="lanyard__clip"></span>
+</span>
+
+<style>
+  .lanyard {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    justify-items: center;
+    margin-bottom: -1.5rem;
+  }
+
+  .lanyard__strap {
+    display: block;
+    overflow: hidden;
+    width: 2.25rem;
+    height: var(--strap-h, 8rem);
+    color: var(--white);
+    background: var(--black);
+    font-family: var(--font-grotesk), sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 800;
+    line-height: 2.25rem;
+    letter-spacing: 0.2em;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+  }
+
+  /* 金具 */
+  .lanyard__clip {
+    width: 1.75rem;
+    height: 2.5rem;
+    margin-top: -0.25rem;
+    background: #d4d4d0;
+    border: 0.1875rem solid var(--black);
+    border-radius: 0.5rem;
+  }
+</style>

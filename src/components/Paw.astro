@@ -1,0 +1,17 @@
+---
+// カメレオンの足跡（ロゴのマーク・FVの足跡）
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"svg">;
+const { class: className, ...rest } = Astro.props;
+---
+
+<svg class:list={["paw", className]} viewBox="0 0 100 92" aria-hidden="true" focusable="false" {...rest}>
+  <g fill="currentColor">
+    <path d="M50 52 50 14M50 56 16 38M50 56 84 38" stroke="currentColor" stroke-width="10" stroke-linecap="round" fill="none"></path>
+    <circle cx="50" cy="13" r="12"></circle>
+    <circle cx="14" cy="37" r="12"></circle>
+    <circle cx="86" cy="37" r="12"></circle>
+    <ellipse cx="50" cy="64" rx="27" ry="26"></ellipse>
+  </g>
+</svg>

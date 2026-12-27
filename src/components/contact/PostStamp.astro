@@ -1,0 +1,145 @@
+---
+// 便せんの右上に貼る、カメレオンのオリジナル切手とサイト名入りの赤い消印。
+// 切手のふちのギザギザは、0.75remおきの丸い穴で切り抜く（切手の幅・高さは0.75remの倍数にする）。
+// 消印の日付は、ページを開いた日に書きかえる（JSが動かない時は、サイトを作った日のまま）
+import { Image } from "astro:assets";
+import chameleon from "../../assets/images/fv/fv-chameleon.png";
+import Paw from "../Paw.astro";
+import { site } from "../../data/site";
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const now = new Date();
+const today = `${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())}`;
+---
+
+<div class:list={["post", className]} aria-hidden="true">
+  <div class="post__edge">
+    <div class="post__stamp">
+      <div class="post__face">
+        <span class="post__name">{site.name}</span>
+        <Image class="post__cham" src={chameleon} alt="" widths={[200, 400]} sizes="7rem" />
+        <span class="post__paws"><Paw /><Paw /><Paw /></span>
+      </div>
+    </div>
+  </div>
+
+  <svg class="post__mark" viewBox="0 0 200 100">
+    <circle cx="50" cy="50" r="44" />
+    <path d="M8.3 36h83.4M8.3 64h83.4" />
+    <text x="50" y="28" text-anchor="middle" class="post__mark-top">{site.name}</text>
+    <text x="50" y="55" text-anchor="middle" class="post__mark-date" data-postmark-date>{today}</text>
+    <text x="50" y="83" text-anchor="middle" class="post__mark-bottom">KYOTO</text>
+    <path class="post__wave" d="M102 34c8-6 16 6 24 0s16 6 24 0 16 6 24 0 16 6 22 1M102 50c8-6 16 6 24 0s16 6 24 0 16 6 24 0 16 6 22 1M102 66c8-6 16 6 24 0s16 6 24 0 16 6 24 0 16 6 22 1" />
+  </svg>
+</div>
+
+<script>
+  // 消印の日付を、今日の日付にする
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const now = new Date();
+  document.querySelectorAll<SVGTextElement>("[data-postmark-date]").forEach((el) => {
+    el.textContent = `${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())}`;
+  });
+</script>
+
+<style>
+  .post {
+    --w: 7.5rem;
+    --h: 9rem;
+    position: relative;
+    width: var(--w);
+    height: var(--h);
+  }
+
+  /* 切手の黒いふちどり（ギザギザに沿うように、影を4方向に重ねる） */
+  .post__edge {
+    rotate: 5deg;
+    filter: drop-shadow(1.5px 0 0 var(--black)) drop-shadow(-1.5px 0 0 var(--black)) drop-shadow(0 1.5px 0 var(--black)) drop-shadow(0 -1.5px 0 var(--black));
+  }
+
+  .post__stamp {
+    --hole: 0.75rem;
+    width: var(--w);
+    height: var(--h);
+    padding: 0.625rem;
+    background: var(--white);
+    mask:
+      radial-gradient(circle, transparent 0.2rem, #000 calc(0.2rem + 0.5px)) calc(var(--hole) / -2) calc(var(--hole) / -2) / var(--hole) var(--hole),
+      linear-gradient(#000 0 0) center / calc(100% - var(--hole)) calc(100% - var(--hole)) no-repeat;
+  }
+
+  .post__face {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background: var(--fv-yellow);
+    border: 1.5px solid var(--black);
+  }
+
+  .post__name {
+    position: absolute;
+    top: 0.375rem;
+    left: 0;
+    right: 0;
+    font-family: var(--font-grotesk), sans-serif;
+    font-size: 0.5625rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .post__face :global(.post__cham) {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 86%;
+    max-width: none;
+    height: auto;
+    translate: -50% -50%;
+    rotate: -6deg;
+  }
+
+  /* カメレオンの足跡（左下へ3つ） */
+  .post__paws { position: absolute; left: 0.375rem; bottom: 0.375rem; display: flex; align-items: flex-end; gap: 0.125rem; }
+  .post__paws :global(.paw) { width: 0.5rem; height: auto; }
+  .post__paws :global(.paw:nth-child(1)) { rotate: 60deg; }
+  .post__paws :global(.paw:nth-child(2)) { margin-bottom: 0.25rem; rotate: 70deg; }
+  .post__paws :global(.paw:nth-child(3)) { margin-bottom: 0.5rem; rotate: 60deg; }
+
+  /* 消印：丸の中心を切手の左のふちに合わせ、波線は切手の上を通る */
+  /* 消印は赤いインク */
+  .post__mark {
+    --ink: color-mix(in srgb, var(--fv-red) 88%, transparent);
+    position: absolute;
+    left: calc(var(--w) * -0.4);
+    bottom: calc(var(--h) * -0.22);
+    width: calc(var(--w) * 1.6);
+    /* 共通スタイルの svg { max-width: 100% } で、切手の幅に縮まないように */
+    max-width: none;
+    overflow: visible;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.5;
+    rotate: -8deg;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+
+  .post__mark text { fill: var(--ink); stroke: none; font-family: var(--font-grotesk), sans-serif; font-weight: 900; }
+  .post__mark-top, .post__mark-bottom { font-size: 11px; letter-spacing: 0.06em; }
+  .post__mark-date { font-size: 13px; letter-spacing: 0.02em; }
+
+  @media (max-width: 767px) {
+    .post { --w: 6rem; --h: 7.5rem; }
+    .post__stamp { padding: 0.5rem; }
+    .post__name { font-size: 0.5rem; }
+    /* スマホは消印を切手の高さに収め、下の「TO」の行にかぶらないように */
+    .post__mark { bottom: 0; }
+  }
+</style>

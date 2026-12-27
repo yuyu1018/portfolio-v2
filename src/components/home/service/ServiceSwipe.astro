@@ -1,0 +1,51 @@
+---
+// スマホで横にスクロールできることを知らせる目印（足跡＋SWIPE）
+import Paw from "../../Paw.astro";
+---
+
+<p class="svc-swipe" aria-hidden="true">
+  SWIPE
+  <span class="svc-swipe__paws"><Paw /><Paw /><Paw /></span>
+</p>
+
+<style>
+  .svc-swipe { display: none; }
+
+  @media (max-width: 767px) {
+    .svc-swipe {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      font-family: var(--font-grotesk), sans-serif;
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+    }
+
+    .svc-swipe__paws { display: flex; gap: 0.25rem; }
+
+    .svc-swipe__paws :global(.paw) {
+      width: 0.875rem;
+      max-width: none;
+      height: auto;
+      rotate: 90deg;
+      animation: svc-swipe 1.6s ease-in-out infinite;
+    }
+
+    .svc-swipe__paws :global(.paw:nth-child(odd)) { translate: 0 -0.2rem; }
+    .svc-swipe__paws :global(.paw:nth-child(even)) { translate: 0 0.2rem; }
+    .svc-swipe__paws :global(.paw:nth-child(2)) { animation-delay: 0.2s; }
+    .svc-swipe__paws :global(.paw:nth-child(3)) { animation-delay: 0.4s; }
+  }
+
+  @keyframes svc-swipe {
+    0%, 100% { opacity: 0.25; }
+    40% { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .svc-swipe__paws :global(.paw) { animation: none; }
+  }
+</style>
