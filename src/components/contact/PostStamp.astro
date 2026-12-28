@@ -49,8 +49,8 @@ const today = `${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate
 
 <style>
   .post {
-    --w: 7.5rem;
-    --h: 9rem;
+    --w: 5.5rem;
+    --h: 6.625rem;
     position: relative;
     width: var(--w);
     height: var(--h);
@@ -136,10 +136,8 @@ const today = `${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate
   .post__mark-date { font-size: 13px; letter-spacing: 0.02em; }
 
   @media (max-width: 767px) {
-    .post { --w: 6rem; --h: 7.5rem; }
-    .post__stamp { padding: 0.5rem; }
-    .post__name { font-size: 0.5rem; }
-    /* スマホは消印を切手の高さに収め、下の「TO」の行にかぶらないように */
-    .post__mark { bottom: 0; }
+    .post { --w: 4.25rem; --h: 5.125rem; }
+    .post__stamp { --hole: 0.625rem; padding: 0.4375rem; }
+    .post__name { top: 0.25rem; font-size: 0.4375rem; }
   }
 </style>

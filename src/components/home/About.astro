@@ -254,9 +254,11 @@ import { profile, site } from "../../data/site";
     word-break: auto-phrase;
   }
 
-  /* スマホ：カードの中を縦に積む。ストラップは短く */
+  /* 見出しはストラップより手前に（スマホでストラップが見出しの後ろを通る時のため） */
+  .about__inner > :global(.section-title-v2) { position: relative; z-index: 3; }
+
+  /* スマホ：カードの中を縦に積む。ストラップはPCと同じくセクションの上の端まで伸ばす */
   @media (max-width: 699px) {
-    .about__lanyard { --strap-h: 3.5rem; }
     /* カードが縦に長くなるので、傾きを小さくして画面の端からはみ出さないようにする */
     .about__card { rotate: -0.75deg; }
     .about__grid { grid-template-columns: minmax(0, 1fr); }

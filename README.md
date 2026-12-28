@@ -92,7 +92,7 @@ BASE_PATH=/ SITE_URL=https://example.com npm run build
 
 送信先は `src/data/site.ts` の `formEndpoint`（現在 `https://formspree.io/f/mqpepynw`）です。空にするとフォームは無効になり、メールでの問い合わせを案内します。
 
-お問い合わせページ（`src/pages/contact.astro`）は手紙・郵便がモチーフです。薄いグレーの背景に、黒い枠線の白い便せん（フォーム）を置き、右上にカメレオンの切手と「YUSEI WEB」の消印（日付はページを開いた日）を貼っています。部品は `src/components/contact/` にあります。
+お問い合わせページ（`src/pages/contact.astro`）は手紙・郵便がモチーフです。薄いグレーの背景に、黒い枠線の白い便せん（フォーム）を置き、宛名（TO YUSEI WEB）の右に、横並びでカメレオンの切手と「YUSEI WEB」の消印（日付はページを開いた日）を貼っています。部品は `src/components/contact/` にあります。
 
 - `InquiryForm.astro` … フォーム（会社名・屋号、お名前、メールアドレス、ご相談の種類、ご希望の納期・ご予算、ご相談内容）。送信ボタンは紙飛行機のアイコン
 - `PostStamp.astro` … 切手と消印
@@ -123,7 +123,7 @@ npm run build
 
 ABOUTは横長のスタッフ証（セクションの上からストラップでさがり、マウスを乗せると揺れる）で、名前・自己紹介・プロフィールの項目は `src/data/site.ts` の `profile` で変えられます。顔のイラストは、カメレオンを肩に乗せた上半身の絵（`src/assets/images/about/about-profile.png`）です。旧デザインのABOUTは `AboutLegacy.astro`、旧デザインのCONTACTは `ContactLegacy.astro` として残しています（トップには出していません）。
 
-CONTACT（`Contact.astro`）は、黄色の全面に大きな「LET'S TALK」を置いたデザインです。左の「E」に男の子が腰かけて紙飛行機を右へ飛ばし（絵は `src/assets/images/contact/contact-boy.png`）、右の「K」にカメレオンが乗っています。文字は、すぐ下に続くサイト共通のフッター（`Footer.astro`。黒い帯にロゴ・メニュー・コピーライト）の上に立っています。フッターは全ページ共通です。旧デザインのPRICEセクションはSERVICEに置き換えてトップから外しました（部品 `Price.astro` とデータ `prices` は残しています）。旧デザインのSKILLセクションはトップから外しました（部品 `Skill.astro` とデータ `skillGroups` は残しています）。
+CONTACT（`Contact.astro`）は、黄色の全面に大きな「LET'S TALK」を置いたデザインです。左の「E」に男の子が腰かけて紙飛行機を右へ飛ばし（絵は `src/assets/images/contact/contact-boy.png`）、右の「K」にカメレオンが乗っています（スマホは2行になるので、カメレオンは1行目の「S」の上、男の子の右側に移します）。文字は、すぐ下に続くサイト共通のフッター（`Footer.astro`。黒い帯にロゴ・メニュー・コピーライト）の上に立っています。フッターは全ページ共通です。旧デザインのPRICEセクションはSERVICEに置き換えてトップから外しました（部品 `Price.astro` とデータ `prices` は残しています）。旧デザインのSKILLセクションはトップから外しました（部品 `Skill.astro` とデータ `skillGroups` は残しています）。
 
 ## 旧サイトからの主な変更
 
