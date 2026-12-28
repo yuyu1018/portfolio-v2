@@ -15,12 +15,12 @@ import { inquiry, site } from "../data/site";
 import { url } from "../lib/url";
 ---
 
-<BaseLayout title="Web制作のご相談・お問い合わせ" description={`Webサイトの新規制作、コーディング、WordPressの改修、保守・運用に関するご相談はこちらから。フォームまたはメールでお問い合わせいただけます。${inquiry.reply}にお返事します。`} current="paper">
+<BaseLayout title="Web制作のご相談・お問い合わせ" description={`Webサイトの新規制作、リニューアル、修正・更新に関するご相談はこちらから。フォームまたはメールでお問い合わせいただけます。${inquiry.reply}にお返事します。`} current="paper">
   <section class="ct" aria-labelledby="contact-title">
     <div class="ct__inner">
       <div class="ct__head">
         <SectionTitle tag="h1" en="CONTACT" ja="お問い合わせ" id="contact-title" />
-        <p class="ct__lead">ご予算や公開日が決まる前でも、ご相談いただけます。<br class="ct__br" />内容を確認し、{inquiry.reply}にメールでお返事します。</p>
+        <p class="ct__lead">つくりたいサイトのこと、今のサイトでお困りのことを、わかる範囲でお聞かせください。<br class="ct__br" />内容を確認し、{inquiry.reply}にメールでお返事します。</p>
       </div>
 
       <!-- 便せん（フォーム） -->
@@ -28,7 +28,7 @@ import { url } from "../lib/url";
         <PostStamp class="ct-letter__stamp" />
         <div class="ct-letter__head">
           <p class="ct-letter__to"><span>TO</span>{site.name}</p>
-          <h2 class="ct-letter__title">どんなご相談ですか？</h2>
+          <h2 class="ct-letter__title">ご相談内容</h2>
         </div>
         <InquiryForm />
       </div>

@@ -19,7 +19,7 @@ import { inquiry, site } from "../../data/site";
 
     <div class="inq__pair">
       <div class="inq__field">
-        <label for="inquiry-company">会社名<span class="inq__tag is-optional">任意</span></label>
+        <label for="inquiry-company">会社名・屋号<span class="inq__tag is-optional">任意</span></label>
         <input id="inquiry-company" name="company" type="text" autocomplete="organization" placeholder="例：株式会社〇〇" maxlength="100" />
       </div>
       <div class="inq__field">
@@ -35,7 +35,7 @@ import { inquiry, site } from "../../data/site";
 
     <fieldset class="inq__field inq__group">
       <legend>ご相談の種類<span class="inq__tag is-optional">任意</span></legend>
-      <p class="inq__hint">複数選べます。</p>
+      <p class="inq__hint">複数選べます。迷ったら、選ばずにお進みください。</p>
       <div class="inq__chips">
         {
           inquiry.types.map((type) => (
@@ -55,7 +55,7 @@ import { inquiry, site } from "../../data/site";
 
     <div class="inq__field">
       <label for="inquiry-message">ご相談内容<span class="inq__tag">必須</span></label>
-      <textarea id="inquiry-message" name="message" rows="6" placeholder="例：下層3ページのコーディングをお願いしたいです。デザインはFigmaで用意しています。" maxlength="5000" required></textarea>
+      <textarea id="inquiry-message" name="message" rows="6" placeholder="例：春にお店を開きます。メニューやアクセスを紹介できるサイトを作りたいです。" maxlength="5000" required></textarea>
     </div>
   </fieldset>
 

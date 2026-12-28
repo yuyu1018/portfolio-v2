@@ -21,7 +21,7 @@ export const site = {
   location: "KYOTO, JAPAN",
   tagline: "DESIGN & CODE WITH CURIOSITY.",
   title: `${siteName}｜京都のWebデザイナー・コーダー 湯田勇生`,
-  description: "京都を拠点に活動する湯田勇生のポートフォリオです。Webサイトのデザイン、コーディング、WordPress構築、公開後の保守・改善まで。下層ページの制作や既存サイトの改修もご相談ください。",
+  description: "京都を拠点に活動するWebデザイナー・コーダー、湯田勇生のポートフォリオです。Webサイトの新規制作やリニューアルから、公開後の更新・改善までお手伝いします。制作実績とサービスをご紹介します。",
   email: "yudayusei@gmail.com",
   // Formspreeの送信先URL。空にするとフォームは無効になり、メールでの問い合わせを案内する。
   formEndpoint: "https://formspree.io/f/mqpepynw",
@@ -53,23 +53,23 @@ export const strengths: ReadonlyArray<{
   illust: ImageMetadata;
 }> = [
   {
-    en: "DESIGN TO CODE",
-    title: "デザインの意図を、実装まで。",
-    body: "スマホで見たときに、写真のどこを残すか。見出しをどこで折り返すか。デザインの意図をくみ取り、画面幅に合わせて細かな見え方まで調整します。",
+    en: "FROM IDEA TO LAUNCH",
+    title: "ご相談から公開まで、一貫して。",
+    body: "「どんなサイトにしたいか」が、まだ曖昧でも大丈夫です。お話を伺いながら、誰に何を伝えるかを一緒に整理します。構成づくりからデザイン、実装、公開まで、私が担当します。",
     tone: "yellow",
     illust: strengthDesign,
   },
   {
     en: "EASY TO UPDATE",
     title: "更新する人の目線でつくる。",
-    body: "WordPressでサイトをつくる前に、誰が、どこを、どのくらいの頻度で更新するかを伺います。たとえば料金や日付は、ページ全体を編集せずに書き換えられるよう、専用の入力欄を設けます。",
+    body: "たとえば、メニューの料金を変えたいとき。ページ全体を編集しなくても、金額を入力するだけで変更できるように、普段の更新作業に合わせて管理画面をつくります。",
     tone: "blue",
     illust: strengthCode,
   },
   {
     en: "ONGOING IMPROVEMENT",
-    title: "公開後も、数字を見て改善。",
-    body: "宿泊施設のサイトでは、客室ページの改修前後で、予約画面へ進んだ回数を比較しました。公開後もアクセス解析をもとに、次に見直す箇所をご提案します。",
+    title: "公開後も、改善を重ねる。",
+    body: "宿泊施設のサイトでは、客室ページの改修前後で、予約画面へ進んだ回数を比べました。公開後も、訪れた人がどのページを見て、どこで離れているかを確かめながら、改善をご提案します。",
     tone: "red",
     illust: strengthGrowth,
   },
@@ -83,8 +83,8 @@ export const profile = {
   role: site.role,
   /** 自己紹介。1つの文字列が1段落 */
   body: [
-    "京都を拠点に、Web制作会社で働きながら、個人でもサイトの制作と運用をお手伝いしています。",
-    "得意なのはコーディングです。制作会社では下層ページの制作や既存サイトの改修を担当。個人では、宿泊施設のWebサイトに2年以上携わり、公開後も客室ページや予約までの流れを見直してきました。",
+    "京都を拠点に活動するWebデザイナー・コーダーです。Web制作会社で働きながら、個人でもサイトの制作や運用をお手伝いしています。",
+    "得意なのはコーディングです。スマホで見たときに写真のどこを残すか、見出しをどこで折り返すか。そんな細かなところまで、実際の画面を見ながら調整しています。",
   ],
   facts: [
     { label: "BASE", value: "京都府京都市" },
@@ -156,18 +156,18 @@ export const skillGroups: ReadonlyArray<{
   },
 ];
 
-// SERVICE：制作会社からの依頼を想定した、工程ごとの対応内容（4つ）
+// SERVICE：工程ごとの対応内容（4つ）
 // icon はカードに出すアイコン（pen=ペン、code=</>、gear=ブラウザと歯車、wrench=レンチ）
 export const services: ReadonlyArray<{ en: string; name: string; text: string; icon: "pen" | "code" | "gear" | "wrench" }> = [
-  { en: "DESIGN", name: "ディレクション・デザイン", text: "誰に何を伝えたいかを伺い、WebサイトやLPの構成を組み立て、デザインします。", icon: "pen" },
-  { en: "CODING", name: "コーディング", text: "Figmaなどのデザインをもとに、スマホでのレイアウトやスクロールに合わせた動きも実装します。", icon: "code" },
-  { en: "WORDPRESS", name: "WordPress構築", text: "オリジナルテーマの制作や、既存サイトへの投稿機能・入力項目の追加に対応します。", icon: "gear" },
-  { en: "MAINTENANCE", name: "保守・運用", text: "文章や写真の更新に加え、アクセス解析をもとに、予約やお問い合わせまでの流れを見直します。", icon: "wrench" },
+  { en: "DESIGN", name: "ディレクション・デザイン", text: "サービスの魅力が伝わるように、写真の選び方や文章の見せ方を考え、ページをデザインします。", icon: "pen" },
+  { en: "CODING", name: "コーディング", text: "デザインをもとに、スマホでも文字が読みやすく、ボタンが押しやすいページに仕上げます。", icon: "code" },
+  { en: "WORDPRESS", name: "WordPress構築", text: "お知らせや事例をご自身で追加できるサイトをつくります。今お使いのサイトへの機能追加も承ります。", icon: "gear" },
+  { en: "MAINTENANCE", name: "保守・運用", text: "写真の差し替えやページの追加、予約やお問い合わせまでの流れの見直しなど、公開後もお手伝いします。", icon: "wrench" },
 ];
 
 /**
  * お問い合わせページの内容。
- * reply … 返信の目安。types … フォームの「ご相談の種類」（SERVICEの4項目＋その他）。
+ * reply … 返信の目安。types … フォームの「ご相談の種類」（依頼の目的別）。
  * flow … ご依頼の流れ。icon はイラスト（envelope=封筒 / plane=紙飛行機 / talk=吹き出しと書類 / laptop=ノートPC。絵は contact/FlowIcon.astro）
  */
 const reply = "2営業日以内";
@@ -177,7 +177,7 @@ export const inquiry: {
   flow: ReadonlyArray<{ title: string; text: string; icon: "envelope" | "plane" | "talk" | "laptop" }>;
 } = {
   reply,
-  types: [...services.map((item) => item.name), "その他"],
+  types: ["新規制作", "リニューアル", "修正・更新", "保守・運用", "その他"],
   flow: [
     { title: "お問い合わせ", text: "フォームかメールで、ご希望やお困りのことをお知らせください。", icon: "envelope" },
     { title: "ご返信", text: "内容を確認し、対応の可否や確認したい点をメールでお送りします。", icon: "plane" },
