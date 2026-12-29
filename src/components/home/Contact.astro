@@ -114,7 +114,6 @@ const { id = "contact" } = Astro.props;
 
   /* スマホは2行にして文字を大きく。カメレオンを1行目に移すので、行の間は詰める */
   @media (max-width: 767px) {
-    .ct-sign__br { display: none; }
     .ct-sign__perch.is-pc :global(.ct-sign__cham) { display: none; }
     .ct-sign__perch.is-sp :global(.ct-sign__cham) { display: block; left: 0.02em; }
     .ct-sign__big { display: grid; justify-items: start; row-gap: 0.14em; font-size: calc((100vw - var(--fv-gutter) * 2) / 2.75); }

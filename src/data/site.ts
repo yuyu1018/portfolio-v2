@@ -34,11 +34,12 @@ export type Theme = "ink" | "paper" | "yellow" | "blue" | "green";
  * グローバルナビ。section はトップページ内の移動先のid。
  * SERVICEのセクションは新デザインで作る予定のため、それまでは既存のPRICEセクションへ移動する。
  */
+// ja はスマホのメニュー（開いた時）に英語の下に出す日本語
 export const navigation = [
-  { label: "WORKS", section: "works" },
-  { label: "STRENGTH", section: "strength" },
-  { label: "SERVICE", section: "service" },
-  { label: "ABOUT", section: "about" },
+  { label: "WORKS", ja: "制作実績", section: "works" },
+  { label: "STRENGTH", ja: "強み", section: "strength" },
+  { label: "SERVICE", ja: "サービス", section: "service" },
+  { label: "ABOUT", ja: "私について", section: "about" },
 ] as const;
 
 /**

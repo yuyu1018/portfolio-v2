@@ -83,6 +83,12 @@ body {
   font-feature-settings: "palt" 0;
 }
 
+/* スマホ：日本語は文節の途中で改行しない。改行してよい位置（<wbr>）は src/middleware.ts がビルド時に入れる。
+   1つの文節が1行に収まらない時だけ、文節の途中でも折り返す */
+@media (max-width: 767px) {
+  body { word-break: keep-all; overflow-wrap: break-word; }
+}
+
 img,
 svg,
 picture { display: block; max-width: 100%; height: auto; }

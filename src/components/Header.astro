@@ -1,5 +1,10 @@
 ---
+// サイト共通のヘッダー。PCは横並びのメニュー。959px以下はハンバーガーで開くメニューで、
+// 1項目ずつ黒い影付きのカード（左はしに4色の帯と番号、英語＋日本語、右に丸い矢印）を並べ、
+// 下にカメレオンが乗った「お問い合わせ」ボタンとメールアドレスを置く
+import { Image } from "astro:assets";
 import Paw from "./Paw.astro";
+import chameleon from "../assets/images/fv/fv-chameleon.png";
 import { navigation, site } from "../data/site";
 import { url } from "../lib/url";
 
@@ -9,6 +14,9 @@ interface Props {
 
 const { home = false } = Astro.props;
 const href = (id: string) => (home ? `#${id}` : url(`/#${id}`));
+// カードの帯の色（FVと同じ4色の順）
+const tones = ["yellow", "blue", "red", "green"] as const;
+const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
 ---
 
 <header class="site-header">
@@ -24,19 +32,30 @@ const href = (id: string) => (home ? `#${id}` : url(`/#${id}`));
   <nav class="global-nav" id="global-nav" aria-label="メインナビゲーション">
     <ul class="global-nav__list">
       {
-        navigation.map((item) => (
-          <li>
+        navigation.map((item, index) => (
+          <li data-tone={tones[index % tones.length]}>
             <a class="global-nav__link" href={href(item.section)} data-section={item.section}>
-              {item.label}
+              <span class="global-nav__no" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <span class="global-nav__text">
+                <span class="global-nav__en">{item.label}</span>
+                <span class="global-nav__ja">{item.ja}</span>
+              </span>
+              <span class="global-nav__arrow" set:html={arrow} />
             </a>
           </li>
         ))
       }
     </ul>
-    <a class="contact-pill" href={url("/contact")}>
-      <span>CONTACT</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"></path></svg>
-    </a>
+    <div class="global-nav__foot">
+      <Image class="global-nav__cham" src={chameleon} alt="" widths={[200, 400]} sizes="5.5rem" />
+      <a class="contact-pill" href={url("/contact")}>
+        <span class="contact-pill__en">CONTACT</span>
+        <span class="contact-pill__ja">お問い合わせ</span>
+        <svg class="contact-pill__diag" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"></path></svg>
+        <span class="contact-pill__arrow" set:html={arrow} />
+      </a>
+      <a class="global-nav__mail" href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
   </nav>
 </header>
 
@@ -107,6 +126,17 @@ const href = (id: string) => (home ? `#${id}` : url(`/#${id}`));
     letter-spacing: 0;
   }
 
+  /* 番号・日本語・矢印・カメレオン・メールは、スマホのメニューだけで出す */
+  .global-nav__no,
+  .global-nav__ja,
+  .global-nav__arrow,
+  .global-nav :global(.global-nav__cham),
+  .global-nav__mail,
+  .contact-pill__ja,
+  .contact-pill__arrow { display: none; }
+
+  .global-nav__foot { display: contents; }
+
   .global-nav__link::after {
     position: absolute;
     right: 0;
@@ -141,7 +171,7 @@ const href = (id: string) => (home ? `#${id}` : url(`/#${id}`));
     transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
   }
 
-  .contact-pill svg {
+  .contact-pill .contact-pill__diag {
     width: 0.85em;
     height: 0.85em;
     fill: none;
@@ -154,7 +184,7 @@ const href = (id: string) => (home ? `#${id}` : url(`/#${id}`));
 
   @media (hover: hover) {
     .contact-pill:hover { box-shadow: 0.25rem 0.25rem 0 var(--black); transform: translate(-0.125rem, -0.125rem); }
-    .contact-pill:hover svg { transform: translate(0.1em, -0.1em); }
+    .contact-pill:hover .contact-pill__diag { transform: translate(0.1em, -0.1em); }
   }
 
   .menu-toggle { display: none; }
@@ -194,9 +224,11 @@ const href = (id: string) => (home ? `#${id}` : url(`/#${id}`));
       z-index: 1;
       inset: 0;
       flex-direction: column;
-      justify-content: center;
-      gap: 2.5rem;
-      padding: var(--header-h) var(--fv-gutter) 2rem;
+      align-items: stretch;
+      gap: 2rem;
+      /* 背の低い画面では、メニューの中だけスクロールできるように */
+      overflow-y: auto;
+      padding: calc(var(--header-h) + 1.5rem) var(--fv-gutter) 1.75rem;
       background: var(--white);
       opacity: 0;
       visibility: hidden;
@@ -205,12 +237,94 @@ const href = (id: string) => (home ? `#${id}` : url(`/#${id}`));
 
     .global-nav.is-open { opacity: 1; visibility: visible; }
 
-    .global-nav__list { flex-direction: column; gap: 1.25rem; }
+    [data-tone="yellow"] { --tone: var(--fv-yellow); --on-tone: var(--black); }
+    [data-tone="blue"] { --tone: var(--fv-blue); --on-tone: var(--white); }
+    [data-tone="red"] { --tone: var(--fv-red); --on-tone: var(--black); }
+    [data-tone="green"] { --tone: var(--fv-green); --on-tone: var(--black); }
 
-    .global-nav__link,
-    .contact-pill { font-size: clamp(2rem, 9vw, 3.25rem); font-weight: 900; }
+    /* 1項目ずつ、黒い影付きのカード */
+    .global-nav__list { flex-direction: column; align-items: stretch; gap: 0.875rem; width: min(100%, 32rem); margin-inline: auto; }
 
-    .contact-pill { border-width: 0.25rem; }
+    .global-nav__link {
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+      padding: 0;
+      background: var(--white);
+      border: 0.1875rem solid var(--black);
+      border-radius: 0.875rem;
+      box-shadow: 0.3125rem 0.3125rem 0 var(--black);
+      font-size: 1rem;
+      transition: translate 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .global-nav__link::after { display: none; }
+    .global-nav__link:active { translate: 0.1875rem 0.1875rem; box-shadow: 0.125rem 0.125rem 0 var(--black); }
+
+    /* 左はし：色の帯と番号 */
+    .global-nav__no {
+      display: grid;
+      flex-shrink: 0;
+      place-items: center;
+      width: 2.75rem;
+      color: var(--on-tone);
+      background: var(--tone);
+      border-right: 0.1875rem solid var(--black);
+      font-size: 0.8125rem;
+      font-weight: 900;
+    }
+
+    .global-nav__text { display: grid; flex: 1; gap: 0.375rem; align-content: center; min-width: 0; padding: 0.875rem 0.875rem 0.8125rem 1rem; }
+    .global-nav__en { font-size: clamp(1.625rem, 7.6vw, 2.125rem); font-weight: 900; line-height: 1; letter-spacing: -0.02em; }
+    .global-nav__ja { display: block; font-family: var(--font-ja), sans-serif; font-size: 0.75rem; font-weight: 700; line-height: 1; }
+
+    /* 右：丸い矢印。今いるセクションだけ黒く塗る */
+    .global-nav__arrow {
+      display: grid;
+      flex-shrink: 0;
+      place-items: center;
+      align-self: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      margin-right: 0.875rem;
+      border: 0.15625rem solid var(--black);
+      border-radius: 50%;
+    }
+
+    .global-nav__link[aria-current] .global-nav__arrow { color: var(--white); background: var(--black); }
+
+    .global-nav :global(svg) { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* 下：カメレオンが乗った「お問い合わせ」ボタンとメールアドレス */
+    .global-nav__foot { position: relative; display: block; width: min(100%, 32rem); margin: auto auto 0; padding-top: 3.5rem; }
+
+    .global-nav :global(.global-nav__cham) {
+      position: absolute;
+      z-index: 1;
+      right: 2.25rem;
+      /* 足がボタンの上のふちに乗るように（ボタンの上端＝上の余白 3.5rem） */
+      bottom: calc(100% - 3.5rem - 0.25rem);
+      display: block;
+      width: 5.5rem;
+      height: auto;
+    }
+
+    .contact-pill {
+      position: relative;
+      justify-content: center;
+      gap: 0.625rem;
+      width: 100%;
+      min-height: 3.875rem;
+      font-size: 1.125rem;
+      box-shadow: 0.3125rem 0.3125rem 0 var(--black);
+    }
+
+    .contact-pill__en,
+    .contact-pill__diag { display: none; }
+    .contact-pill__ja { display: inline; font-family: var(--font-ja), sans-serif; font-weight: 900; }
+    .contact-pill__arrow { display: inline-flex; }
+
+    .global-nav__mail { display: block; margin-top: 0.875rem; font-size: 0.875rem; font-weight: 800; text-align: center; }
 
     :global(body.is-menu-open) { overflow: hidden; }
   }

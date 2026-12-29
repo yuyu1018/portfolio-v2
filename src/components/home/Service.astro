@@ -18,8 +18,8 @@ const tones = ["yellow", "blue", "red", "green"] as const;
     <SectionTitle en="SERVICE" ja="サービス" id="service-title" />
 
     <div class="service__lead">
-      <p class="service__lead-title">はじめてのサイト制作も、<br class="service__br-pc" />今あるサイトの見直しも。</p>
-      <p class="service__lead-text">お店や会社を紹介するサイトから、商品やサービスを伝えるランディングページまで制作します。<br class="service__br-pc" />デザインやコーディングなど、必要な工程だけのご依頼も承ります。</p>
+      <p class="service__lead-title">はじめてのサイト制作も、<br />今あるサイトの見直しも。</p>
+      <p class="service__lead-text">お店や会社を紹介するサイトから、商品やサービスを伝えるランディングページまで制作します。<br />デザインやコーディングなど、必要な工程だけのご依頼も承ります。</p>
     </div>
 
     <ServiceSwipe />
@@ -156,10 +156,10 @@ const tones = ["yellow", "blue", "red", "green"] as const;
     .service__folder:hover :global(.service__icon) { rotate: -10deg; }
   }
 
+  /* アイコンのすぐ下に見出しを置く（カードの高さがそろって余った分は、カードの下に回す） */
   .service__body :global(.service__icon) {
     box-sizing: content-box;
-    margin-bottom: auto;
-    padding-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
     /* 絵のようなアイコンなので大きめに（PCで最大96px） */
     font-size: clamp(4.5rem, 3.5rem + 2vw, 6rem);
     transition: rotate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -200,7 +200,6 @@ const tones = ["yellow", "blue", "red", "green"] as const;
 
     .service__list { grid-template-columns: none; grid-auto-columns: 80vw; grid-auto-flow: column; width: max-content; }
     .service__list > :global(*) { scroll-snap-align: start; }
-    .service__br-pc { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {

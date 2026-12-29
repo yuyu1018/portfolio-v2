@@ -27,7 +27,7 @@ const { facts, class: className } = Astro.props;
               <>
                 <span class="facts__nowrap">
                   {item}
-                  {i < fact.value!.length - 1 && " /"}
+                  {i < fact.value!.length - 1 && "\u00a0/"}
                 </span>{" "}
               </>
             ))
@@ -71,7 +71,7 @@ const { facts, class: className } = Astro.props;
   dd.is-en { font-family: var(--font-grotesk), var(--font-ja), sans-serif; font-weight: 700; }
 
   /* 項目の途中ではなるべく改行しない（入りきらない長い項目だけ、中で折り返す） */
-  .facts__nowrap { display: inline-block; }
+  .facts__nowrap { display: inline-block; max-width: 100%; }
 
   dd a {
     display: inline-flex;

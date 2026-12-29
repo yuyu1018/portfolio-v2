@@ -33,11 +33,12 @@ const { prev, next } = Astro.props;
   .pager { padding-block: clamp(5rem, 7vw, 6.25rem); font-family: var(--font-ja), sans-serif; }
   .pager__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1.25rem 2rem; align-items: center; width: min(100% - var(--v2-gutter) * 2, 75rem); margin-inline: auto; }
 
-  .pager__link { display: flex; align-items: center; gap: 1rem; justify-self: start; }
+  /* 列の幅を超えないように（長い実績名は列の中で折り返す） */
+  .pager__link { display: flex; align-items: center; gap: 1rem; justify-self: start; min-width: 0; max-width: 100%; }
   .pager__link.is-next { justify-self: end; text-align: right; }
   .pager__circle { display: grid; place-items: center; flex-shrink: 0; width: 3.25rem; height: 3.25rem; border: 2px solid var(--black); border-radius: 50%; transition: background-color 0.2s ease, color 0.2s ease; }
   .pager__circle :global(.icon-arrow) { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  .pager__text { display: grid; gap: 0.25rem; }
+  .pager__text { display: grid; gap: 0.25rem; min-width: 0; }
   .pager__dir { font-family: var(--font-grotesk), sans-serif; font-size: 0.75rem; font-weight: 900; letter-spacing: 0.12em; }
   .pager__title { font-size: 0.9375rem; font-weight: 700; line-height: 1.5; word-break: auto-phrase; }
 
@@ -49,12 +50,12 @@ const { prev, next } = Astro.props;
     .pager__all:hover { opacity: 0.6; }
   }
 
-  /* スマホ：前・次を左右に並べ、「ALL WORKS」はその下の真ん中に */
+  /* スマホ：実績名が長いので、前・次を縦に並べ（前は左、次は右に寄せる）、「ALL WORKS」はその下の真ん中に */
   @media (max-width: 767px) {
-    .pager__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .pager__inner { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
     .pager__link { gap: 0.625rem; }
     .pager__circle { width: 2.75rem; height: 2.75rem; }
     .pager__title { font-size: 0.8125rem; }
-    .pager__all { grid-row: 2; grid-column: 1 / -1; justify-self: center; margin-top: 0.5rem; }
+    .pager__all { grid-row: 3; justify-self: center; margin-top: 0.5rem; }
   }
 </style>
