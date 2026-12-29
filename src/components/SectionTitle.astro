@@ -31,8 +31,13 @@ const { en, ja, id, tag: Tag = "h2" } = Astro.props;
     font-weight: 900;
     line-height: 0.9;
     letter-spacing: 0.01em;
-    -webkit-text-stroke: clamp(1.5px, 1.15vw, 4px) var(--black);
+    /* 縁の太さ：PCは3px。スマホは文字が小さいので、文字に対してPCと同じ太さに見えるよう文字の大きさに合わせる */
+    -webkit-text-stroke: 3px var(--black);
     paint-order: stroke fill;
+  }
+
+  @media (max-width: 767px) {
+    .section-title-v2__en { -webkit-text-stroke-width: 0.0375em; }
   }
 
   .section-title-v2__ja {

@@ -9,11 +9,13 @@ import ServiceCta from "./service/ServiceCta.astro";
 import ServiceSwipe from "./service/ServiceSwipe.astro";
 import { services } from "../../data/site";
 
+// アニメーション：画面に入ると、フォルダが左から順に机に置かれるように落ちてきて着地で影が出て、後ろの紙が顔を出す。
+//   マウスを乗せると紙が持ち上がり、アイコンが動く（鉛筆が線を描く・カーソルがクリック・歯車が回る・工具がひねる）
 // タブの色（5つ目以降はくり返す）
 const tones = ["yellow", "blue", "red", "green"] as const;
 ---
 
-<section class="service" id="service" aria-labelledby="service-title">
+<section class="service" id="service" aria-labelledby="service-title" data-anim>
   <div class="service__inner">
     <SectionTitle en="SERVICE" ja="サービス" id="service-title" />
 
@@ -28,7 +30,7 @@ const tones = ["yellow", "blue", "red", "green"] as const;
       <ul class="service__list">
         {
           services.map((item, index) => (
-            <li class="service__folder" data-tone={tones[index % tones.length]}>
+            <li class="service__folder" data-tone={tones[index % tones.length]} style={`--i: ${index}`}>
               <p class="service__tab" aria-hidden="true">{item.en}</p>
               <div class="service__body">
                 <span class="service__sheet" aria-hidden="true" />
@@ -99,7 +101,7 @@ const tones = ["yellow", "blue", "red", "green"] as const;
   /* フォルダ：色のタブに英語名、本体は黒枠。WORKSの絞り込みタブと同じ作り。
      実績詳細のフォルダと同じく、右下に黒い影を落とし、本体の上から中の紙がのぞく。
      filter の影はタブと本体をひとかたまりにして落とす。filter で重なりの基準ができるので、紙（z-index: -1）は本体の後ろに回る */
-  .service__folder { display: flex; flex-direction: column; filter: drop-shadow(0.4375rem 0.4375rem 0 var(--black)); }
+  .service__folder { display: flex; flex-direction: column; filter: drop-shadow(var(--svc-shadow) var(--svc-shadow) 0 var(--black)); }
 
   .service__tab {
     position: relative;
@@ -206,4 +208,95 @@ const tones = ["yellow", "blue", "red", "green"] as const;
   @media (prefers-reduced-motion: reduce) {
     .service__body, .service__body :global(.service__icon) { transition: none; }
   }
+
+  /* ========== アニメーション（data-anim。動きを減らす設定の時は出さない） ========== */
+  /* 影の長さ。着地した時に影が伸びるように、アニメーションできる値として登録する */
+  @property --svc-shadow { syntax: "<length>"; inherits: false; initial-value: 0.4375rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* 画面に入る前は隠しておく（JSが動かない時は最初から表示） */
+    :global(.js) .service[data-anim] .service__folder { opacity: 0; }
+    :global(.js) .service[data-anim] .service__sheet { transform: translateY(1.75rem); }
+
+    /* フォルダ：少し上から傾いて落ちてきて、着地すると影が伸びる。左から順に */
+    .service[data-anim] .service__list.is-in .service__folder {
+      animation: svc-drop 0.8s cubic-bezier(0.3, 1.2, 0.5, 1) both;
+      animation-delay: calc(var(--i) * 0.13s);
+    }
+
+    /* 後ろの紙：フォルダが着地したあと、本体の後ろから顔を出す */
+    .service[data-anim] .service__list.is-in .service__sheet {
+      animation: svc-sheet 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+      animation-delay: calc(var(--i) * 0.13s + 0.6s);
+    }
+    .service[data-anim] .service__list.is-in .service__sheet.is-color { animation-delay: calc(var(--i) * 0.13s + 0.72s); }
+
+    /* マウスを乗せた時：紙が少し持ち上がり、アイコンは傾けずに、絵ごとの動きをする */
+    @media (hover: hover) {
+      .service[data-anim] .service__sheet { transition: translate 0.3s var(--ease); }
+      .service[data-anim] .service__folder:hover .service__sheet { translate: 0 -0.625rem; }
+      .service[data-anim] .service__folder:hover .service__sheet.is-color { translate: 0 -0.3125rem; }
+      .service[data-anim] .service__folder:hover :global(.service__icon) { rotate: 0deg; }
+
+      /* 鉛筆：ゆらして、線を描きなおす */
+      .service[data-anim] :global(.i-pen) { transform-box: fill-box; transform-origin: 20% 90%; }
+      .service[data-anim] :global(.i-line) { stroke-dasharray: 1; stroke-dashoffset: 0; }
+      .service[data-anim] .service__folder:hover :global(.i-pen) { animation: svc-pen 0.9s ease-in-out; }
+      .service[data-anim] .service__folder:hover :global(.i-line) { animation: svc-line 0.9s ease-out; }
+
+      /* カーソル：2回クリックする */
+      .service[data-anim] :global(.i-cursor) { transform-box: fill-box; transform-origin: 0 0; }
+      .service[data-anim] .service__folder:hover :global(.i-cursor) { animation: svc-click 0.7s ease-in-out; }
+
+      /* 歯車：大きい歯車と小さい歯車が、かみ合うように逆向きに回る */
+      .service[data-anim] :global(.i-gear-a),
+      .service[data-anim] :global(.i-gear-b) { transform-box: fill-box; transform-origin: center; }
+      .service[data-anim] .service__folder:hover :global(.i-gear-a) { animation: svc-spin 1.2s var(--ease); }
+      .service[data-anim] .service__folder:hover :global(.i-gear-b) { animation: svc-spin-back 1.2s var(--ease); }
+
+      /* 工具：交差したところを中心に、ひねるようにゆれる */
+      .service[data-anim] :global(.i-tool-a),
+      .service[data-anim] :global(.i-tool-b) { transform-box: view-box; transform-origin: 32px 32px; }
+      .service[data-anim] .service__folder:hover :global(.i-tool-a) { animation: svc-twist 0.8s ease-in-out; }
+      .service[data-anim] .service__folder:hover :global(.i-tool-b) { animation: svc-twist 0.8s ease-in-out reverse; }
+    }
+  }
+
+  @keyframes svc-drop {
+    0% { opacity: 0; transform: translateY(-2.5rem) rotate(-4deg); --svc-shadow: 0rem; }
+    50% { opacity: 1; transform: translateY(0.25rem) rotate(0.75deg); --svc-shadow: 0rem; }
+    70% { transform: none; --svc-shadow: 0rem; }
+    100% { opacity: 1; transform: none; --svc-shadow: 0.4375rem; }
+  }
+
+  @keyframes svc-sheet { from { transform: translateY(1.75rem); } to { transform: none; } }
+  @keyframes svc-pen { 0%, 100% { rotate: 0deg; } 25% { rotate: -9deg; } 50% { rotate: 6deg; } 75% { rotate: -4deg; } }
+  @keyframes svc-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes svc-click { 0%, 50%, 100% { scale: 1; } 25%, 75% { scale: 0.82; } }
+  @keyframes svc-spin { to { rotate: 360deg; } }
+  @keyframes svc-spin-back { to { rotate: -524deg; } }
+  @keyframes svc-twist { 0%, 100% { rotate: 0deg; } 30% { rotate: 14deg; } 65% { rotate: -8deg; } }
 </style>
+
+<script>
+  // フォルダの並びと相談ボタンが画面に入ったら、動きを始める
+  document.querySelectorAll<HTMLElement>(".service[data-anim]").forEach((section) => {
+    const targets = section.querySelectorAll<HTMLElement>(".service__list, .svc-cta");
+    if (!("IntersectionObserver" in window)) {
+      targets.forEach((el) => el.classList.add("is-in"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        }
+      },
+      // スマホは横スクロールで並びが画面より広いので、見えた割合ではなく「画面の下から25%の所まで来たか」で始める
+      { threshold: 0, rootMargin: "0px 0px -25% 0px" },
+    );
+    targets.forEach((el) => observer.observe(el));
+  });
+</script>

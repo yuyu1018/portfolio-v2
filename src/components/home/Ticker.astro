@@ -65,7 +65,7 @@ const words = [...marquee, ...marquee];
     gap: 0.55em;
     padding: 0.42em 0.55em 0.38em 0;
     font-family: var(--font-grotesk), sans-serif;
-    font-size: clamp(1.125rem, 0.8rem + 1.6vw, 1.875rem);
+    font-size: clamp(1.5rem, 0.9rem + 2.4vw, 2.5rem);
     font-weight: 900;
     line-height: 1;
     letter-spacing: -0.02em;
@@ -78,6 +78,11 @@ const words = [...marquee, ...marquee];
     height: auto;
     /* 流れる向き（左）につま先を向ける */
     rotate: -90deg;
+  }
+
+  /* スマホは帯を細めに（文字を小さくすると、上下の幅も一緒に細くなる） */
+  @media (max-width: 767px) {
+    .ticker__item { font-size: clamp(1.125rem, 0.8rem + 1.6vw, 1.875rem); }
   }
 
   @keyframes ticker-flow {

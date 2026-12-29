@@ -2,6 +2,7 @@
 // STRENGTH：3つの強み。左右分割＋スクロール連動。
 // セクションは薄いグレー。左のイラストは画面に止まったまま、背面に原色の図形を置く。
 // 右の強みを読み進めるたびに、イラストと図形が入れ替わる（丸→四角→三角。回りながら出てくる）
+// スマホは強みごとに図形とイラストを置き、それぞれが画面に入った時に、PCと同じく図形が回りながら出てきて、イラストが下から出る
 import { Image } from "astro:assets";
 import SectionTitle from "../SectionTitle.astro";
 import Paw from "../Paw.astro";
@@ -375,6 +376,25 @@ const shapeSvg = (shape: (typeof shapes)[number]) =>
       height: 100%;
     }
   }
+
+  /* スマホ：図形とイラストが画面に入ったら（is-in）、PCの切り替えと同じ動きで出す。JSが動かない時・動きを減らす設定の時は最初から出しておく */
+  @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+    :global(.js) .strength__mini-shape {
+      opacity: 0;
+      scale: 0.2;
+      rotate: calc(var(--turn, 0deg) - 90deg);
+      transition: opacity 0.3s ease, scale 0.6s var(--spring), rotate 0.6s var(--spring);
+    }
+
+    :global(.js) .strength__mini :global(.strength__mini-illust) {
+      opacity: 0;
+      translate: 0 12%;
+      transition: opacity 0.35s ease, translate 0.5s var(--spring);
+    }
+
+    :global(.js) .strength__mini.is-in .strength__mini-shape { opacity: 1; scale: 1; rotate: var(--turn, 0deg); }
+    :global(.js) .strength__mini.is-in :global(.strength__mini-illust) { opacity: 1; translate: 0 0; }
+  }
 </style>
 
 <script>
@@ -409,5 +429,18 @@ const shapeSvg = (shape: (typeof shapes)[number]) =>
       { rootMargin: "-45% 0px -45% 0px" },
     );
     steps.forEach((s) => observer.observe(s));
+
+    // スマホ：強みごとの図形とイラストが、画面の下から20%の所まで来たら出す（一度出したらそのまま）
+    const miniObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-in");
+          miniObserver.unobserve(entry.target);
+        }
+      },
+      { threshold: 0, rootMargin: "0px 0px -20% 0px" },
+    );
+    root.querySelectorAll<HTMLElement>(".strength__mini").forEach((mini) => miniObserver.observe(mini));
   }
 </script>

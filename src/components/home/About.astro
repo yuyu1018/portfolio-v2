@@ -1,5 +1,6 @@
 ---
 // ABOUT：横長のスタッフ証。セクションの上の端からストラップでさがり、少し傾いている（マウスを乗せると揺れる）。
+// 画面に入ると、スタッフ証がストラップごと上から落ちてきて、ガクンと止まり、振り子のように揺れて収まる。
 // カードの左に上半身のイラストとバーコード、右に肩書き・名前・自己紹介（2段落）・プロフィールの項目（線で区切った表）
 import { Image } from "astro:assets";
 import SectionTitle from "../SectionTitle.astro";
@@ -7,7 +8,7 @@ import Lanyard from "./about/Lanyard.astro";
 import { profile, site } from "../../data/site";
 ---
 
-<section class="about" id="about" aria-labelledby="about-title">
+<section class="about" id="about" aria-labelledby="about-title" data-anim>
   <div class="about__inner">
     <SectionTitle en="ABOUT" ja="私について" id="about-title" />
 
@@ -92,7 +93,8 @@ import { profile, site } from "../../data/site";
     border: 0.1875rem solid var(--black);
     border-radius: 1.5rem;
     transform-origin: 50% 0;
-    rotate: -2deg;
+    --tilt: -2deg;
+    rotate: var(--tilt);
   }
 
   @media (hover: hover) {
@@ -260,7 +262,8 @@ import { profile, site } from "../../data/site";
   /* スマホ：カードの中を縦に積む。ストラップはPCと同じくセクションの上の端まで伸ばす */
   @media (max-width: 699px) {
     /* カードが縦に長くなるので、傾きを小さくして画面の端からはみ出さないようにする */
-    .about__card { rotate: -0.75deg; }
+    /* 落ちてきた時の揺れも小さくする（--sway は揺れの大きさの倍率） */
+    .about__card { --tilt: -0.75deg; --sway: 0.45; }
     .about__grid { grid-template-columns: minmax(0, 1fr); }
     .about__side { width: min(60%, 13rem); }
     .about__fact { grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: 0.75rem; }
@@ -269,4 +272,63 @@ import { profile, site } from "../../data/site";
   @media (prefers-reduced-motion: reduce) {
     .about__badge:hover .about__card { animation: none; }
   }
+
+  /* ========== 落ちてくるアニメーション（動きを減らす設定の時は出さない） ==========
+     ストラップとカードを同じ距離だけ上にずらしておき、いっしょに落とす（セクションの上の端で切れるので、天井からおりてくるように見える）。
+     落ちる距離 --drop は、スクリプトがセクションの上の端からカードの下までの長さを入れる。
+     カードの揺れは rotate、落下は transform で動かす（2つのアニメーションを重ねる） */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .about[data-anim] .about__badge:not(.is-in) :is(.about__lanyard, .about__card) { visibility: hidden; }
+
+    /* ストンと落ちて、ガクンと止まり、振り子のように揺れて収まる。
+       落ちている間はマウスを乗せた時の揺れより優先する（終わったら is-done で外れて、元の揺れに戻る） */
+    .about[data-anim] .about__badge.is-in:not(.is-done) .about__lanyard { animation: about-drop 1.9s both; }
+    .about[data-anim] .about__badge.is-in:not(.is-done) .about__card { animation: about-drop 1.9s both, about-sway 1.9s both; }
+  }
+
+  @keyframes about-drop {
+    0% { transform: translateY(calc(var(--drop, 150svh) * -1)); animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.5); }
+    30% { transform: translateY(0); animation-timing-function: ease-out; }
+    37% { transform: translateY(0.75rem); animation-timing-function: ease-in-out; }
+    45%, 100% { transform: translateY(0); }
+  }
+  @keyframes about-sway {
+    0%, 30% { rotate: var(--tilt); animation-timing-function: ease-out; }
+    44% { rotate: calc(var(--tilt) + 6deg * var(--sway, 1)); animation-timing-function: ease-in-out; }
+    60% { rotate: calc(var(--tilt) - 4.5deg * var(--sway, 1)); animation-timing-function: ease-in-out; }
+    74% { rotate: calc(var(--tilt) + 2.5deg * var(--sway, 1)); animation-timing-function: ease-in-out; }
+    87% { rotate: calc(var(--tilt) - 1deg * var(--sway, 1)); animation-timing-function: ease-in-out; }
+    100% { rotate: var(--tilt); }
+  }
 </style>
+
+<script>
+  // スタッフ証の場所が画面の下から10%の所まで来たら、上から落とす
+  document.querySelectorAll<HTMLElement>(".about[data-anim]").forEach((section) => {
+    const badge = section.querySelector<HTMLElement>(".about__badge");
+    const card = section.querySelector<HTMLElement>(".about__card");
+    if (!badge || !card) return;
+
+    const drop = () => {
+      // セクションの上の端からカードの下までの長さだけ上から落とす（最初はセクションの外に隠れている）
+      const distance = card.getBoundingClientRect().bottom - section.getBoundingClientRect().top;
+      badge.style.setProperty("--drop", `${Math.ceil(distance + 32)}px`);
+      badge.classList.add("is-in");
+      card.addEventListener("animationend", () => badge.classList.add("is-done"), { once: true });
+    };
+
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      badge.classList.add("is-in", "is-done");
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        drop();
+      },
+      { threshold: 0, rootMargin: "0px 0px -10% 0px" },
+    );
+    observer.observe(badge);
+  });
+</script>

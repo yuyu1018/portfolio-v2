@@ -5,6 +5,10 @@
 //   POINT：黄・青・赤のタブ「POINT 01〜03」のフォルダ
 //   SCREENS：追加の画像（gallery）。画像がまだない時は仮の枠
 //   最後に、前後の実績へのリンク（丸い矢印ボタンの控えめなページネーション。前後はループする）
+// アニメーション（data-wa を付けた所が画面に入ると is-in が付いて動く。動きを減らす設定の時は出さない）
+//   rise  … 中身が下から順にふわっと出る（実績名まわり・概要の文章）
+//   frame … ブラウザの枠が出て、上のバーの3つの丸がポンと出て、サイトの画像が上から読み込まれるように見えてくる
+//   drop  … フォルダが少し上から傾いて落ちてきて、着地で影が伸び、後ろの紙が顔を出す（トップのSERVICEと同じ動き）
 import { Image } from "astro:assets";
 import SectionTitle from "../SectionTitle.astro";
 import Arrow from "../Arrow.astro";
@@ -27,25 +31,27 @@ const tones = ["yellow", "blue", "red", "green"] as const;
 const facts = data.facts.filter((fact) => !fact.href);
 ---
 
-<div class="wa">
+<div class="wa" data-wa-root>
   <section class="wa-hero" aria-labelledby="work-title">
     <div class="wa__inner">
       <WorkBack />
-      <div class="wa-hero__head">
+      <div class="wa-hero__head" data-wa="rise">
         <p class="wa-hero__meta">{meta(data.eyebrow)}</p>
         <h1 class="wa-hero__title" id="work-title">{data.title}</h1>
         <ul class="wa-scope" aria-label="担当範囲">{data.scope.map((item) => <li>{item}</li>)}</ul>
       </div>
 
-      <BrowserFrame class="wa-hero__shot">
-        <Image src={data.thumbnail} alt={data.previewAlt} widths={[640, 1000, 1400, 1800]} sizes="(max-width: 1248px) 92vw, 75rem" loading="eager" fetchpriority="high" />
-      </BrowserFrame>
+      <div class="wa-hero__shot" data-wa="frame">
+        <BrowserFrame>
+          <Image src={data.thumbnail} alt={data.previewAlt} widths={[640, 1000, 1400, 1800]} sizes="(max-width: 1248px) 92vw, 75rem" loading="eager" fetchpriority="high" />
+        </BrowserFrame>
+      </div>
     </div>
   </section>
 
   <section class="wa-sec" aria-labelledby="work-overview">
     <div class="wa__inner wa-overview">
-      <div class="wa-overview__copy">
+      <div class="wa-overview__copy" data-wa="rise">
         <SectionTitle en="OVERVIEW" ja="概要" id="work-overview" />
         <p class="wa-overview__lead">{lines(data.lead).map((line, i) => (<>{i > 0 && <br class="wa-copy-break" />}{line}</>))}</p>
         <p class="wa-overview__text">{data.copy}</p>
@@ -55,7 +61,7 @@ const facts = data.facts.filter((fact) => !fact.href);
           <span class="sr-only">（別タブで開きます）</span>
         </a>
       </div>
-      <div class="wa-folder is-data">
+      <div class="wa-folder is-data" data-wa="drop">
         <p class="wa-folder__tab" aria-hidden="true">DATA</p>
         <div class="wa-folder__body"><span class="wa-folder__sheet" aria-hidden="true"></span><span class="wa-folder__sheet is-color" aria-hidden="true"></span><h3 class="sr-only">制作情報</h3><WorkFacts facts={facts} /></div>
       </div>
@@ -68,7 +74,7 @@ const facts = data.facts.filter((fact) => !fact.href);
       <ol class="wa-points">
         {
           data.points.map((point, index) => (
-            <li class="wa-folder is-point" data-tone={tones[index % tones.length]}>
+            <li class="wa-folder is-point" data-tone={tones[index % tones.length]} data-wa="drop" style={`--i: ${index}`}>
               <p class="wa-folder__tab" aria-hidden="true">POINT {no(index)}</p>
               <div class="wa-folder__body">
                 <span class="wa-folder__sheet" aria-hidden="true"></span><span class="wa-folder__sheet is-color" aria-hidden="true"></span>
@@ -153,12 +159,11 @@ const facts = data.facts.filter((fact) => !fact.href);
   .wa-btn:hover { translate: 0 -0.125rem; box-shadow: 0 0.25rem 0 var(--fv-yellow); }
   .wa-btn:hover :global(.icon-arrow) { translate: 0.125rem -0.125rem; }
 
-  /* BrowserFrame（別の部品）に付けたクラスなので :global で指定する */
-  .wa-hero :global(.wa-hero__shot) { margin-top: clamp(2rem, 4vw, 3rem); }
+  .wa-hero__shot { margin-top: clamp(2rem, 4vw, 3rem); }
 
   /* ---------- フォルダ（色のタブ＋黒い太枠の本体。右下に黒い影、上から中の紙がのぞく） ---------- */
   /* filter の影はタブと本体をひとかたまりにして落とす。filter で重なりの基準ができるので、紙（z-index: -1）は本体の後ろに回る */
-  .wa-folder { display: flex; flex-direction: column; filter: drop-shadow(0.4375rem 0.4375rem 0 var(--black)); }
+  .wa-folder { display: flex; flex-direction: column; filter: drop-shadow(var(--wa-shadow) var(--wa-shadow) 0 var(--black)); }
 
   .wa-folder__tab {
     position: relative;
@@ -230,4 +235,77 @@ const facts = data.facts.filter((fact) => !fact.href);
   @media (max-width: 767px) {
     .wa-btn { width: 100%; }
   }
+
+  /* ========== アニメーション（data-wa。動きを減らす設定の時は出さない） ==========
+     SCREENSの画像（WorkScreens.astro の li）にはスクリプトで data-wa="frame" を付けるので、セレクタは :global で書く */
+  /* 影の長さ。着地した時に影が伸びるように、アニメーションできる値として登録する */
+  @property --wa-shadow { syntax: "<length>"; inherits: false; initial-value: 0.4375rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* 画面に入る前は隠しておく（JSが動かない時は最初から表示） */
+    :global(.js) .wa :global([data-wa="rise"]:not(.is-in) > :not(.section-title-v2)),
+    :global(.js) .wa :global([data-wa="frame"]:not(.is-in)),
+    :global(.js) .wa :global([data-wa="drop"]:not(.is-in)) { opacity: 0; }
+    :global(.js) .wa :global([data-wa="drop"]:not(.is-in) .wa-folder__sheet) { transform: translateY(1.75rem); }
+
+    /* rise：中身が下から順に（見出しの SectionTitle は動かさない） */
+    .wa :global([data-wa="rise"].is-in > :not(.section-title-v2)) { animation: wa-rise 0.7s var(--ease) both; }
+    .wa :global([data-wa="rise"].is-in > :nth-child(2)) { animation-delay: 0.1s; }
+    .wa :global([data-wa="rise"].is-in > :nth-child(3)) { animation-delay: 0.2s; }
+    .wa :global([data-wa="rise"].is-in > :nth-child(4)) { animation-delay: 0.3s; }
+
+    /* frame：枠が出る → 3つの丸がポン → 画像が上から見えてくる */
+    .wa :global([data-wa="frame"].is-in) { animation: wa-rise 0.8s var(--ease) both; animation-delay: var(--d, 0s); }
+    .wa :global([data-wa="frame"].is-in .browser__bar span) { animation: wa-pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) both; animation-delay: calc(var(--d, 0s) + 0.3s); }
+    .wa :global([data-wa="frame"].is-in .browser__bar span:nth-child(2)) { animation-delay: calc(var(--d, 0s) + 0.4s); }
+    .wa :global([data-wa="frame"].is-in .browser__bar span:nth-child(3)) { animation-delay: calc(var(--d, 0s) + 0.5s); }
+    .wa :global([data-wa="frame"].is-in :is(.browser__screen, .phone__screen)) { animation: wa-load 0.9s cubic-bezier(0.6, 0, 0.2, 1) both; animation-delay: calc(var(--d, 0s) + 0.45s); }
+
+    /* drop：フォルダが落ちてきて、着地で影が伸び、後ろの紙が顔を出す（POINTは左から順に） */
+    .wa :global([data-wa="drop"].is-in) { animation: wa-drop 0.8s cubic-bezier(0.3, 1.2, 0.5, 1) both; animation-delay: calc(var(--i, 0) * 0.13s); }
+    .wa :global([data-wa="drop"].is-in .wa-folder__sheet) { animation: wa-sheet 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both; animation-delay: calc(var(--i, 0) * 0.13s + 0.6s); }
+    .wa :global([data-wa="drop"].is-in .wa-folder__sheet.is-color) { animation-delay: calc(var(--i, 0) * 0.13s + 0.72s); }
+  }
+
+  @keyframes wa-rise { from { opacity: 0; transform: translateY(1.5rem); } to { opacity: 1; transform: none; } }
+  @keyframes wa-pop { 0% { scale: 0; } 100% { scale: 1; } }
+  @keyframes wa-load { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes wa-drop {
+    0% { opacity: 0; transform: translateY(-2.5rem) rotate(-3deg); --wa-shadow: 0rem; }
+    50% { opacity: 1; transform: translateY(0.25rem) rotate(0.6deg); --wa-shadow: 0rem; }
+    70% { transform: none; --wa-shadow: 0rem; }
+    100% { opacity: 1; transform: none; --wa-shadow: 0.4375rem; }
+  }
+  @keyframes wa-sheet { from { transform: translateY(1.75rem); } to { transform: none; } }
 </style>
+
+<script>
+  // data-wa を付けた所が画面の下から15%の所まで来たら is-in を付けて動かす
+  document.querySelectorAll<HTMLElement>("[data-wa-root]").forEach((root) => {
+    // SCREENSの画像は別の部品の中なので、ここで印を付ける。同じ段に並ぶものは少しずつずらす
+    root.querySelectorAll<HTMLElement>(".wa-screens li").forEach((li) => {
+      li.dataset.wa = "frame";
+      const index = Array.from(li.parentElement?.children ?? []).indexOf(li);
+      // PCの画像は2つずつ、スマホの画像は最大4つずつ並ぶ
+      const perRow = li.closest(".screens__sp") ? 4 : 2;
+      li.style.setProperty("--d", `${(index % perRow) * 0.12}s`);
+    });
+
+    const targets = root.querySelectorAll<HTMLElement>("[data-wa]");
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      targets.forEach((el) => el.classList.add("is-in"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0, rootMargin: "0px 0px -15% 0px" },
+    );
+    targets.forEach((el) => observer.observe(el));
+  });
+</script>
