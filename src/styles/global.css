@@ -83,10 +83,11 @@ body {
   font-feature-settings: "palt" 0;
 }
 
-/* スマホ：日本語は文節の途中で改行しない。改行してよい位置（<wbr>）は src/middleware.ts がビルド時に入れる。
-   1つの文節が1行に収まらない時だけ、文節の途中でも折り返す */
+/* スマホ：見出しとキャッチコピーだけ、日本語を文節の途中で改行しない（本文はふつうに折り返す）。
+   改行してよい位置（<wbr>）は src/middleware.ts がビルド時に入れる。1つの文節が1行に収まらない時だけ、文節の途中でも折り返す。
+   見出しのタグ（h1〜h4）以外で文節で改行したい所は、クラスをここに足す */
 @media (max-width: 767px) {
-  body { word-break: keep-all; overflow-wrap: break-word; }
+  :is(h1, h2, h3, h4, .wa-overview__lead, .service__lead-title, .ct-sign__text, .pager__title, .facts__nowrap) { word-break: keep-all; overflow-wrap: break-word; }
 }
 
 img,

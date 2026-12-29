@@ -19,7 +19,7 @@ const tones = ["yellow", "blue", "red", "green"] as const;
 
     <div class="service__lead">
       <p class="service__lead-title">はじめてのサイト制作も、<br />今あるサイトの見直しも。</p>
-      <p class="service__lead-text">お店や会社を紹介するサイトから、商品やサービスを伝えるランディングページまで制作します。<br />デザインやコーディングなど、必要な工程だけのご依頼も承ります。</p>
+      <p class="service__lead-text">お店や会社を紹介するサイトから、商品やサービスを伝えるランディングページまで制作します。<br class="service__br-pc" />デザインやコーディングなど、必要な工程だけのご依頼も承ります。</p>
     </div>
 
     <ServiceSwipe />
@@ -200,6 +200,7 @@ const tones = ["yellow", "blue", "red", "green"] as const;
 
     .service__list { grid-template-columns: none; grid-auto-columns: 80vw; grid-auto-flow: column; width: max-content; }
     .service__list > :global(*) { scroll-snap-align: start; }
+    .service__br-pc { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
